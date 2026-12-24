@@ -188,12 +188,12 @@ nav[aria-label='Primary Categories'] > div {
   box-shadow: 0 3px 10px rgba(9, 21, 41, 0.28) !important;
 }
 
-/* 3. Third Category Chip Sub-Navigation Bar — Distinct Ocean Teal Gradient */
+/* 3. Third Category Chip Sub-Navigation Bar — Harmonious Deep Indigo-Slate (matches Gold + Navy Logo) */
 nav[aria-label^='Browse exams'],
 nav[aria-label^='Filter '] {
-  background: linear-gradient(90deg, #0d5c63 0%, #0f766e 50%, #115e59 100%) !important;
-  border-bottom: 1px solid #0b4449 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(13, 92, 99, 0.18) !important;
+  background: linear-gradient(90deg, #172038 0%, #24305c 50%, #172038 100%) !important;
+  border-bottom: 1px solid #0f172a !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 6px rgba(15, 23, 42, 0.18) !important;
 }
 
 nav[aria-label^='Browse exams'] > div,
@@ -201,22 +201,22 @@ nav[aria-label^='Filter '] > div {
   height: 46px !important;
 }
 
-/* Matching teal edge fades */
+/* Matching indigo-slate edge fades */
 nav[aria-label^='Browse exams'] [aria-hidden='true'].bg-gradient-to-r,
 nav[aria-label^='Filter '] [aria-hidden='true'].bg-gradient-to-r {
-  background: linear-gradient(to right, #0d5c63, transparent) !important;
+  background: linear-gradient(to right, #172038, transparent) !important;
 }
 nav[aria-label^='Browse exams'] [aria-hidden='true'].bg-gradient-to-l,
 nav[aria-label^='Filter '] [aria-hidden='true'].bg-gradient-to-l {
-  background: linear-gradient(to left, #115e59, transparent) !important;
+  background: linear-gradient(to left, #172038, transparent) !important;
 }
 
-/* Glass scroll arrows matching teal bar */
+/* Glass scroll arrows matching indigo-slate bar */
 nav[aria-label^='Browse exams'] button[aria-label^='Scroll'],
 nav[aria-label^='Filter '] button[aria-label^='Scroll'] {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(253, 224, 71, 0.32) !important;
+  color: #fef3c7 !important;
 }
 
 /* Category Chips */
@@ -232,33 +232,32 @@ nav[aria-label^='Filter '] button[aria-pressed] {
 
 nav[aria-label^='Browse exams'] button[aria-pressed='false'],
 nav[aria-label^='Filter '] button[aria-pressed='false'] {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  color: #f0fdfa !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #f1f5f9 !important;
 }
 
 nav[aria-label^='Browse exams'] button[aria-pressed='false']:hover,
 nav[aria-label^='Filter '] button[aria-pressed='false']:hover {
-  background: rgba(255, 255, 255, 0.26) !important;
-  border-color: rgba(255, 255, 255, 0.55) !important;
-  color: #ffffff !important;
+  background: rgba(251, 191, 36, 0.2) !important;
+  border-color: rgba(253, 224, 71, 0.65) !important;
+  color: #fef3c7 !important;
   transform: translateY(-1px);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
 }
 
 nav[aria-label^='Browse exams'] button[aria-pressed='true'],
 nav[aria-label^='Filter '] button[aria-pressed='true'] {
-  background: #ffffff !important;
-  border: 1px solid #ffffff !important;
-  border-bottom: 2.5px solid #fbbf24 !important;
-  color: #0f766e !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24) !important;
+  background: #fbbf24 !important;
+  border: 1px solid #fde047 !important;
+  color: #0b1f47 !important;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.35) !important;
 }
 
-/* States dropdown divider matches teal bar */
+/* States dropdown divider matches bar */
 nav[aria-label^='Browse exams'] .border-l,
 nav[aria-label^='Filter '] .border-l {
-  border-left-color: rgba(255, 255, 255, 0.25) !important;
+  border-left-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 /* Mobile polish */

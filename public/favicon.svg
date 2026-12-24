@@ -1,26 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
   <defs>
-    <linearGradient id="pjaBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b2a66" />
-      <stop offset="55%" stop-color="#1d4ed8" />
-      <stop offset="100%" stop-color="#0f766e" />
+    <linearGradient id="pjaCrestBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#0f172a" />
     </linearGradient>
-    <linearGradient id="pjaBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="50%" stop-color="#f59e0b" />
+    <linearGradient id="pjaCrestRing" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="55%" stop-color="#f59e0b" />
       <stop offset="100%" stop-color="#38bdf8" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#pjaBg)" stroke="url(#pjaBorder)" stroke-width="3.5" />
-  <circle cx="51" cy="13" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
-  <text
-    x="32"
-    y="41"
-    text-anchor="middle"
-    fill="#ffffff"
-    font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif"
-    font-size="22"
-    font-weight="900"
-    letter-spacing="-0.5"
-  >PJA</text>
+  <path
+    d="M32 4 L55 12.5 V30 C55 44.8 45 55.2 32 60 C19 55.2 9 44.8 9 30 V12.5 L32 4 Z"
+    fill="url(#pjaCrestBg)"
+    stroke="url(#pjaCrestRing)"
+    stroke-width="3.5"
+  />
+  <path
+    d="M32 16 C26 16 22 20.2 22 26 V33.5 L18.5 37.8 H45.5 L42 33.5 V26 C42 20.2 38 16 32 16 Z"
+    fill="#fde047"
+  />
+  <circle cx="32" cy="42.2" r="3.6" fill="#fde047" />
+  <circle cx="45" cy="18" r="5.2" fill="#ef4444" stroke="#0f172a" stroke-width="2.2" />
 </svg>

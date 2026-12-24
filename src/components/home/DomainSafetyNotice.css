@@ -1,16 +1,58 @@
-/* DomainSafetyNotice.css — Verified Shield Mint Banner */
-.abc-safety-strip {
+/* DomainSafetyNotice.css — Polished Navy + Gold Trust Card matching PrimeJobAlert */
+.abc-safety-card {
+  width: 100%;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(21, 128, 61, 0.08);
+}
+
+.abc-safety-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 16px;
-  background: linear-gradient(90deg, #ecfdf5 0%, #f0fdf4 100%);
-  border: 1px solid #4ade80;
-  border-left: 5px solid #15803d;
-  border-radius: 10px;
-  font-size: 13px;
-  color: #14532d;
-  line-height: 1.5;
-  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.08);
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, #14532d 0%, #15803d 100%);
+  border-bottom: 2.5px solid #fde047;
+  color: #ffffff;
+  font-family: var(--font-headline);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
-.abc-safety-strip strong { color: #052e16; }
+
+.abc-safety-head svg {
+  color: #fde047;
+  flex-shrink: 0;
+}
+
+.abc-safety-body {
+  padding: 14px 18px;
+}
+
+.abc-safety-body p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #14532d;
+}
+
+.abc-safety-body strong {
+  color: #052e16;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .abc-safety-head {
+    padding: 9px 14px;
+    font-size: 13.5px;
+  }
+  .abc-safety-body {
+    padding: 12px 14px;
+  }
+  .abc-safety-body p {
+    font-size: 13px;
+  }
+}

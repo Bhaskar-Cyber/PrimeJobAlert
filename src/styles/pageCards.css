@@ -187,3 +187,108 @@
   border-color: #a78bfa;
   background: #f5f3ff;
 }
+
+/* --------------------------------------------------------------------------
+   Compact Card Height — Listing Pages ONLY (Home page untouched)
+   -------------------------------------------------------------------------- */
+#latest-jobs article.card-motion,
+#admit-card article.card-motion,
+#results article.card-motion,
+#answer-key article.card-motion,
+#syllabus article.card-motion {
+  padding: 10px 12px !important;
+  gap: 6px !important;
+}
+
+#latest-jobs article.card-motion > div,
+#admit-card article.card-motion > div,
+#results article.card-motion > div,
+#answer-key article.card-motion > div,
+#syllabus article.card-motion > div {
+  gap: 5px !important;
+}
+
+#latest-jobs article.card-motion h2,
+#admit-card article.card-motion h2,
+#results article.card-motion h2,
+#answer-key article.card-motion h2,
+#syllabus article.card-motion h2 {
+  font-size: 13.5px !important;
+  line-height: 17.5px !important;
+  margin: 0 !important;
+}
+
+#latest-jobs article.card-motion dl,
+#admit-card article.card-motion dl,
+#results article.card-motion dl,
+#answer-key article.card-motion dl,
+#syllabus article.card-motion dl {
+  padding: 5px 9px !important;
+  gap: 3px !important;
+  margin: 0 !important;
+}
+
+#latest-jobs article.card-motion dt,
+#latest-jobs article.card-motion dd,
+#admit-card article.card-motion dt,
+#admit-card article.card-motion dd,
+#results article.card-motion dt,
+#results article.card-motion dd,
+#answer-key article.card-motion dt,
+#answer-key article.card-motion dd,
+#syllabus article.card-motion dt,
+#syllabus article.card-motion dd {
+  font-size: 11px !important;
+  line-height: 14px !important;
+  font-weight: 400 !important;
+}
+
+#latest-jobs article.card-motion span.uppercase,
+#admit-card article.card-motion span.uppercase,
+#results article.card-motion span.uppercase,
+#answer-key article.card-motion span.uppercase,
+#syllabus article.card-motion span.uppercase,
+#latest-jobs article.card-motion footer span {
+  font-weight: 400 !important;
+}
+
+#latest-jobs article.card-motion h2,
+#latest-jobs article.card-motion h2 button,
+#admit-card article.card-motion h2,
+#results article.card-motion h2,
+#answer-key article.card-motion h2,
+#syllabus article.card-motion h2 {
+  font-weight: 700 !important;
+}
+
+#latest-jobs article.card-motion footer,
+#admit-card article.card-motion footer,
+#results article.card-motion footer,
+#answer-key article.card-motion footer,
+#syllabus article.card-motion footer {
+  padding-top: 2px !important;
+}
+
+#latest-jobs article.card-motion footer button,
+#admit-card article.card-motion footer a,
+#results article.card-motion footer a,
+#answer-key article.card-motion footer a,
+#syllabus article.card-motion footer a {
+  height: 30px !important;
+  min-height: 30px !important;
+  font-size: 11.5px !important;
+}
+
+#latest-jobs article.card-motion button[title='Save job'],
+#latest-jobs article.card-motion button[title='Saved'],
+#admit-card article.card-motion button[title='Save update'],
+#admit-card article.card-motion button[title='Saved'],
+#results article.card-motion button[title='Save update'],
+#results article.card-motion button[title='Saved'],
+#answer-key article.card-motion button[title='Save update'],
+#answer-key article.card-motion button[title='Saved'],
+#syllabus article.card-motion button[title='Save update'],
+#syllabus article.card-motion button[title='Saved'] {
+  width: 24px !important;
+  height: 24px !important;
+}

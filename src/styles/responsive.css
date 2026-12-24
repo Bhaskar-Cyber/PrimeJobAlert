@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Universal Cross-Device Responsive Safeguards — PrimeJobAlert
+   Supports: 320px phones, 480px phones, 768px tablets, 1024px laptops,
+             1280px–1920px+ desktops & widescreens.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+canvas,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Smooth momentum scrolling for horizontal tables & nav rails on touch devices */
+.overflow-x-auto,
+.no-scrollbar,
+.ps-rail,
+.abc-res-table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent long URLs, emails, or recruitment titles from overflowing horizontally */
+a,
+p,
+h1,
+h2,
+h3,
+td,
+th {
+  overflow-wrap: break-word;
+}
+
+/* Consistent touch-friendly horizontal gutters on small screens */
+@media (max-width: 1024px) {
+  #job-details {
+    max-width: 100%;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .ps-workbench {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ps-rail {
+    position: static !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding: 8px !important;
+    gap: 6px !important;
+  }
+
+  .ps-rail-heading {
+    display: none !important;
+  }
+
+  .ps-rail-btn {
+    width: auto !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Single-column forms & stacked previews */
+  .ps-grid-2,
+  .pt-grid-2,
+  .abc-tools-grid,
+  .abc-up-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Keep Free Tools 3 tabs comfortably readable on tablets/phones */
+  .tp-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .tp-tab {
+    padding: 10px 6px !important;
+    font-size: 12px !important;
+  }
+
+  /* Keep tables scrollable without pushing page width */
+  #job-details .overflow-x-auto {
+    width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #job-details table {
+    min-width: 300px;
+  }
+
+  /* Keep Stay Updated & Safety cards cleanly padded */
+  #job-details #stay-updated > div:last-child {
+    padding: 12px !important;
+  }
+
+  /* Home section grids stay crisp 2-col on tablet/large phone */
+  .abc-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .abc-ql-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .abc-op-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .abc-tqs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ultra-small phones (320px–480px) */
+  .abc-home-inner {
+    padding: 14px 16px 36px !important;
+    gap: 14px !important;
+  }
+
+  .abc-sec-head {
+    padding: 10px 12px !important;
+  }
+
+  .abc-sec-title {
+    font-size: 14.5px !important;
+  }
+
+  .abc-lj-grid,
+  .abc-edu-list {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+
+  .abc-lj-link-row {
+    padding: 10px 12px !important;
+  }
+
+  .abc-lj-text {
+    font-size: 13.5px !important;
+  }
+
+  /* Stack Free Tools tabs gracefully on very narrow screens */
+  .tp-tabs {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Prevent logo text overflow on 320px phones */
+  header .pja-icon-orbit {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+  }
+  header .pja-icon-orbit svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* Job Details mobile title & compact cells */
+  #job-details section[aria-label='Recruitment Summary'] {
+    padding: 14px 12px !important;
+  }
+  #job-details section[aria-label='Recruitment Summary'] h1 {
+    font-size: 21px !important;
+    line-height: 1.3 !important;
+  }
+  #job-details section.card-motion > :not(:first-child) {
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+  }
+  #job-details #important-links tbody td:last-child {
+    width: 140px !important;
+  }
+  #job-details #important-links tbody a {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    font-size: 11.5px !important;
+    padding: 0 8px !important;
+  }
+
+  /* Photo & PDF Studio single-column inputs */
+  .ps-row,
+  .ps-row-3,
+  .pt-row,
+  .pt-row-3,
+  .tp-grid-2,
+  .tp-grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .pt-file-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* Join Channel buttons full-width stacked on tiny screens */
+  .abc-jc-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .abc-jc-actions {
+    width: 100%;
+  }
+  .abc-jc-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Author card compact mobile spacing */
+  .abc-author-body {
+    padding: 16px 14px !important;
+  }
+  .abc-author-name {
+    font-size: 19px !important;
+  }
+}
+
+/* ==========================================================================
+   Consistent Left & Right Breathing Space Across ALL Pages
+   ========================================================================== */
+.abc-home-inner,
+#latest-jobs,
+#admit-card,
+#results,
+#answer-key,
+#syllabus,
+#job-details,
+.ps-shell,
+.tp-inner,
+main {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 22px !important;
+  padding-right: 22px !important;
+  box-sizing: border-box;
+}
+
+/* Keep navbar & footer inner containers aligned cleanly with page gutters */
+header > div > div,
+header nav > div,
+footer > div:first-child,
+footer > div:last-child > div {
+  padding-left: 22px !important;
+  padding-right: 22px !important;
+}
+
+@media (min-width: 641px) {
+  .abc-home-inner,
+  #latest-jobs,
+  #admit-card,
+  #results,
+  #answer-key,
+  #syllabus,
+  #job-details,
+  .ps-shell,
+  .tp-inner,
+  main,
+  header > div > div,
+  header nav > div,
+  footer > div:first-child,
+  footer > div:last-child > div {
+    padding-left: 44px !important;
+    padding-right: 44px !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  .abc-home-inner,
+  #latest-jobs,
+  #admit-card,
+  #results,
+  #answer-key,
+  #syllabus,
+  #job-details,
+  .ps-shell,
+  .tp-inner,
+  main,
+  header > div > div,
+  header nav > div,
+  footer > div:first-child,
+  footer > div:last-child > div {
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .abc-home-inner,
+  #latest-jobs,
+  #admit-card,
+  #results,
+  #answer-key,
+  #syllabus,
+  #job-details,
+  .ps-shell,
+  .tp-inner,
+  main,
+  header > div > div,
+  header nav > div,
+  footer > div:first-child,
+  footer > div:last-child > div {
+    padding-left: 96px !important;
+    padding-right: 96px !important;
+  }
+}
+
+/* Home & Free Tools keep outer <main> full-width background while inner containers hold the gutters */
+main#home,
+main#free-tools {
+  max-width: 100%;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Large Widescreen Desktop Breathing Room */
+@media (min-width: 1600px) {
+  .abc-home-inner,
+  .ps-shell,
+  .tp-inner {
+    max-width: 1280px;
+  }
+}
+
+/* Clean Print Support for Job Details */
+@media print {
+  header,
+  footer,
+  .abc-jc-bar,
+  .abc-ad-wrap,
+  #stay-updated {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  #job-details section.card-motion {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

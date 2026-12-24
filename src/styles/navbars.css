@@ -17,22 +17,23 @@ header > div:first-child > div {
   min-height: 70px !important;
 }
 
-/* Search Bar — Crisp High-Contrast White Input with Rotating Color Ring */
+/* Search Bar — Crisp High-Contrast White Input with Rotating Color Motion Ring ONLY */
 #nav-search-form .search-orbit {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 12px !important;
   padding: 2.5px !important;
   background: #0f254b !important;
-  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.25) !important;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.24) !important;
 }
 
 #nav-search-form .search-orbit::before {
   content: '' !important;
+  display: block !important;
   position: absolute !important;
   top: 50% !important;
   left: 50% !important;
-  width: 220% !important;
+  width: 240% !important;
   aspect-ratio: 1 / 1 !important;
   background: conic-gradient(
     from 0deg,
@@ -45,9 +46,20 @@ header > div:first-child > div {
     #fde047
   ) !important;
   transform: translate(-50%, -50%) rotate(0deg) !important;
-  animation: pja-ring-spin 4s linear infinite !important;
+  animation: pja-search-ring-spin 4s linear infinite !important;
   pointer-events: none !important;
   z-index: 0 !important;
+}
+
+@keyframes pja-search-ring-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav-search-form .search-orbit::before {
+    animation: none !important;
+  }
 }
 
 #nav-search-form .pja-search-box {
@@ -64,58 +76,70 @@ header > div:first-child > div {
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35) !important;
 }
 
-/* Logo Rotating Multi-Color Motion Ring */
-.pja-logo-orbit {
+/* Static clean circular border ring around logo icon (explicit pixel size, no Tailwind needed) */
+.pja-icon-orbit {
   position: relative;
-  overflow: hidden;
-  border-radius: 13px;
-  padding: 2px;
-  background: #0f254b;
-  box-shadow: 0 4px 14px rgba(251, 191, 36, 0.22);
-}
-
-.pja-logo-orbit::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240%;
-  aspect-ratio: 1 / 1;
-  background: conic-gradient(
-    from 0deg,
-    #fde047,
-    #f59e0b,
-    #ef4444,
-    #818cf8,
-    #38bdf8,
-    #2dd4bf,
-    #fde047
-  );
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: pja-ring-spin 4.5s linear infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.pja-logo-orbit-inner {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px 4px 6px;
-  border-radius: 11px;
-  background: linear-gradient(90deg, #091529 0%, #0f254b 100%);
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  max-width: 42px;
+  max-height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 2px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 45%, #38bdf8 100%);
+  box-shadow: 0 3px 10px rgba(251, 191, 36, 0.24);
 }
 
-@keyframes pja-ring-spin {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
+.pja-icon-orbit-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0b1933;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #nav-search-form .search-orbit::before,
-  .pja-logo-orbit::before {
-    animation: none !important;
+.pja-icon-orbit-inner svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.pja-icon-orbit.pja-icon-sm {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  max-width: 34px;
+  max-height: 34px;
+}
+
+.pja-icon-orbit.pja-icon-sm svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 640px) {
+  .pja-icon-orbit {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    max-width: 36px;
+    max-height: 36px;
+  }
+  .pja-icon-orbit svg {
+    width: 24px;
+    height: 24px;
   }
 }
 

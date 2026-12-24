@@ -20,7 +20,7 @@ function getInitials(name) {
 
 export default function AboutAuthor({
   authorName = 'Bhaskar Vadai',
-  role = 'Founder & Publisher · Prime Job Alert.com',
+  role = 'Admin, Founder & Publisher · Prime Job Alert.com',
   bio = 'Dedicated to bringing accurate, verified, and timely government recruitment notifications, admit cards, answer keys, results, and syllabus PDFs from official Indian government portals. Every update is carefully reviewed before publishing so candidates stay safe and informed.',
   updatedOn = DEFAULT_REVIEW_DATE,
   photoSrc = '/assets/aistudio/photo_de7d8ef4.jpeg',
@@ -31,10 +31,10 @@ export default function AboutAuthor({
   const card = (
     <div className="abc-author-card">
       <div className="abc-author-banner">
-        <span className="abc-author-kicker">About the Author</span>
+        <span className="abc-author-kicker">About the Admin</span>
         <span className="abc-author-verified">
           <CheckCircle2 size={13} strokeWidth={2.5} aria-hidden="true" />
-          Verified Publisher
+          Verified Admin
         </span>
       </div>
 

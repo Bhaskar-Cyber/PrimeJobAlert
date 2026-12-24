@@ -160,7 +160,63 @@ header > div:first-child > div {
   height: 22px;
 }
 
+/* Explicit plain-CSS wordmark: ONLY the web name is bold; tagline is strictly regular 400 */
+.pja-brand-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.pja-brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1;
+  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.pja-brand-wordmark.is-sm {
+  font-size: 18px;
+}
+
+.pja-brand-prime {
+  color: #fde047;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.pja-brand-job {
+  color: #ffffff;
+}
+
+.pja-brand-alert {
+  color: #38bdf8;
+}
+
+.pja-brand-tagline {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body), 'Rubik', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 400 !important;
+  font-style: normal;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: rgba(226, 232, 240, 0.78);
+  white-space: nowrap;
+}
+
 @media (max-width: 640px) {
+  .pja-brand-wordmark.is-compact-mobile {
+    font-size: 19px;
+  }
+  .pja-brand-tagline {
+    display: none;
+  }
   .pja-icon-orbit {
     width: 36px;
     height: 36px;

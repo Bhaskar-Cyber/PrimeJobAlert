@@ -67,9 +67,9 @@
 }
 
 .abc-author-avatar {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
+  width: 88px;
+  height: 88px;
+  border-radius: 16px;
   object-fit: cover;
   object-position: top;
   border: 3px solid #0b2a66;
@@ -79,9 +79,9 @@
 }
 
 .abc-author-monogram {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
+  width: 88px;
+  height: 88px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -97,18 +97,18 @@
 
 .abc-author-tick {
   position: absolute;
-  bottom: 0;
-  right: 0;
+  bottom: -6px;
+  right: -6px;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 8px;
   background: #059669;
   color: #ffffff;
   border: 2.5px solid #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
 }
 
 .abc-author-info {
@@ -181,6 +181,8 @@
   border-color: #93c5fd;
   color: #0b2a66;
   font-weight: 700;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 

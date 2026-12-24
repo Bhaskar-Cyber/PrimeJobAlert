@@ -223,12 +223,47 @@
   max-height: 40px !important;
   padding: 0 14px !important;
   box-sizing: border-box !important;
-  border-radius: 4px !important;
-  font-weight: 800 !important;
+  border-radius: 6px !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
   font-size: 13px !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16) !important;
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease !important;
+}
+
+#job-details #important-links tbody a:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22) !important;
+}
+
+#job-details #important-links tbody a.il-btn-short {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+}
+#job-details #important-links tbody a.il-btn-notification {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+}
+#job-details #important-links tbody a.il-btn-apply {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+}
+#job-details #important-links tbody a.il-btn-syllabus {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%) !important;
+}
+#job-details #important-links tbody a.il-btn-admit {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+}
+#job-details #important-links tbody a.il-btn-result {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
+}
+#job-details #important-links tbody a.il-btn-key {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+}
+#job-details #important-links tbody a.il-btn-website {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0b2a66 100%) !important;
 }
 
 /* Make main recruitment title clearly prominent above the summary grid */

@@ -59,23 +59,19 @@ export default function BrandLogo({ size = 'md', compactMobile = false }) {
       </span>
 
       {/* Clean PrimeJobAlert wordmark (no spaces, no .com, static) */}
-      <span className="flex flex-col justify-center min-w-0">
+      <span className="pja-brand-stack">
         <span
-          className={`inline-flex items-baseline whitespace-nowrap leading-none font-headline font-black tracking-[-0.03em] ${
-            isSmall
-              ? 'text-[18px]'
-              : compactMobile
-              ? 'text-[19px] sm:text-[26px]'
-              : 'text-[22px] sm:text-[27px]'
+          className={`pja-brand-wordmark ${
+            isSmall ? 'is-sm' : compactMobile ? 'is-compact-mobile' : ''
           }`}
         >
-          <span className="text-[#fde047] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">Prime</span>
-          <span className="text-white">Job</span>
-          <span className="text-[#38bdf8]">Alert</span>
+          <span className="pja-brand-prime">Prime</span>
+          <span className="pja-brand-job">Job</span>
+          <span className="pja-brand-alert">Alert</span>
         </span>
 
         {!isSmall && (
-          <span className="hidden sm:block mt-1 font-label text-[10.5px] font-normal tracking-[0.09em] uppercase text-amber-100/85 leading-none">
+          <span className="pja-brand-tagline">
             Govt Jobs · Admit Cards · Results
           </span>
         )}

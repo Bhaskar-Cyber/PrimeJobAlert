@@ -918,34 +918,44 @@ export default function JobDetailsPage({
               </tr>
             </thead>
             <tbody className="divide-y divide-light-outline-variant/70">
-              {(details.importantLinks || []).map((link) => (
-                <tr key={link.description}>
-                  <td className="py-3 px-3.5 font-medium text-light-on-surface text-left">
-                    {link.description}
-                  </td>
-                  <td className="py-3 px-3.5 text-center">
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-center gap-2 rounded-md font-label text-xs font-semibold transition-colors whitespace-nowrap mx-auto ${
-                        link.variant === 'primary'
-                          ? 'bg-light-primary hover:bg-light-primary-container text-white'
-                          : link.variant === 'soft'
-                          ? 'bg-light-surface-container text-light-primary hover:bg-light-primary hover:text-white'
-                          : 'bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary text-light-on-surface'
-                      }`}
-                    >
-                      <span className="truncate">{link.label}</span>
-                      {link.icon === 'globe' ? (
-                        <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      ) : (
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      )}
-                    </a>
-                  </td>
-                </tr>
-              ))}
+              {(details.importantLinks || []).map((link, idx) => {
+                const desc = String(link.description || '').toLowerCase();
+                let colorCls = 'il-btn-website';
+                if (desc.includes('short')) colorCls = 'il-btn-short';
+                else if (desc.includes('notification') || desc.includes('notice') || desc.includes('advt') || desc.includes('pdf') && !desc.includes('syllabus')) colorCls = 'il-btn-notification';
+                else if (desc.includes('apply') || desc.includes('registr')) colorCls = 'il-btn-apply';
+                else if (desc.includes('syllabus') || desc.includes('pattern')) colorCls = 'il-btn-syllabus';
+                else if (desc.includes('admit') || desc.includes('hall ticket')) colorCls = 'il-btn-admit';
+                else if (desc.includes('result') || desc.includes('score')) colorCls = 'il-btn-result';
+                else if (desc.includes('answer key') || desc.includes('key')) colorCls = 'il-btn-key';
+                else if (desc.includes('website') || desc.includes('portal')) colorCls = 'il-btn-website';
+                else {
+                  const fallback = ['il-btn-apply', 'il-btn-notification', 'il-btn-syllabus', 'il-btn-website', 'il-btn-result', 'il-btn-short'];
+                  colorCls = fallback[idx % fallback.length];
+                }
+                return (
+                  <tr key={link.description}>
+                    <td className="py-3 px-3.5 font-medium text-light-on-surface text-left">
+                      {link.description}
+                    </td>
+                    <td className="py-3 px-3.5 text-center">
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`il-btn ${colorCls}`}
+                      >
+                        <span className="truncate">{link.label}</span>
+                        {link.icon === 'globe' ? (
+                          <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        )}
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

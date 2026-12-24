@@ -19,7 +19,7 @@
   gap: 12px;
   background: #f0f9ff;
 }
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   .abc-up-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .abc-up-card {
@@ -30,14 +30,62 @@
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  justify-content: space-between;
+  gap: 7px;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+.abc-up-card.is-confirmed {
+  border-left-color: #059669;
+}
+.abc-up-card.is-expected {
+  border-left-color: #0284c7;
 }
 .abc-up-card:hover {
   transform: translateY(-2px);
+  border-color: #38bdf8;
   box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
 }
-.abc-up-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.abc-up-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .abc-up-org { font-size: 12.5px; font-weight: 700; color: #0369a1; }
-.abc-up-title { margin: 0; font-family: var(--font-title); font-size: 15px; font-weight: 700; color: #0c4a6e; }
-.abc-up-meta { font-size: 12.5px; color: #475569; }
+.abc-up-title { margin: 0; font-family: var(--font-title); font-size: 15px; line-height: 1.38; font-weight: 700; color: #0c4a6e; }
+.abc-up-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.abc-up-link:hover {
+  color: #0284c7;
+  text-decoration: underline;
+}
+.abc-up-ext-icon {
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+.abc-up-meta { font-size: 12.5px; line-height: 1.45; color: #475569; }
+#upcoming-jobs-sec .abc-up-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 13px 18px;
+  background: #e0f2fe;
+  border-top: 1px solid #bae6fd;
+}
+.abc-up-more-btn {
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #0284c7;
+  background: #ffffff;
+  color: #0369a1;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.abc-up-more-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
+}

@@ -747,6 +747,15 @@ export default function App() {
           onChangePassword={() => navigateToAuth('forgot-password')}
           onLogout={handleLogout}
           searchInputRef={searchInputRef}
+          searchData={{
+            jobs,
+            admitCards,
+            results,
+            answerKeys,
+            syllabus,
+          }}
+          onOpenJob={openJobDetails}
+          onOpenPortalItem={openPortalItemDetails}
         />
 
         <CategoryNav

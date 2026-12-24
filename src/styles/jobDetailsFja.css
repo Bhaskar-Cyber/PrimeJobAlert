@@ -202,16 +202,19 @@
   font-weight: 800 !important;
 }
 
-/* FreeJobAlert-style Important Links buttons — identical width & height */
+/* FreeJobAlert-style Important Links buttons — identical width & height, strictly centered */
+#job-details #important-links thead th:last-child,
 #job-details #important-links tbody td:last-child {
-  text-align: center;
-  width: 268px;
+  text-align: center !important;
+  vertical-align: middle !important;
+  width: 280px;
 }
 #job-details #important-links tbody a {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 8px !important;
+  margin: 0 auto !important;
   width: 240px !important;
   height: 40px !important;
   min-width: 240px !important;
@@ -240,18 +243,212 @@
   }
 }
 
+/* ==========================================================================
+   Uniform Alignment & Indentation System (Left / Center / Right)
+   - Consistent 20px inner horizontal inset on every section
+   - 2-col label/value tables share a 38% / 62% left-aligned reading axis
+   - S.No / Step / Pay Level / Action buttons: CENTER
+   - Numeric columns (Vacancies, Questions, Marks, Basic Pay, Fee): RIGHT
+   - Prose, names, topics, FAQs: LEFT
+   ========================================================================== */
+
+/* Uniform horizontal gutter inside every framed section card */
+#job-details section.card-motion > :not(:first-child) {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+#job-details section.card-motion > :nth-child(2) {
+  margin-top: 16px;
+}
+#job-details section.card-motion > :last-child {
+  margin-bottom: 18px;
+}
+#job-details section.card-motion > p,
+#job-details section.card-motion > h3,
+#job-details section.card-motion > div > p {
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* Base table alignment defaults */
+#job-details table {
+  table-layout: auto;
+}
+#job-details th,
+#job-details td {
+  text-align: left;
+  padding: 10px 14px !important;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+#job-details th:first-child,
+#job-details td:first-child {
+  text-align: left;
+}
+
+/* Shared 38% / 62% Left-Aligned Axis for 2-Column Label/Value Tables */
+#job-details #sec-01 th:first-child,
+#job-details #sec-01 td:first-child,
+#job-details #sec-02 th:first-child,
+#job-details #sec-02 td:first-child,
+#job-details #sec-05 th:first-child,
+#job-details #sec-05 td:first-child,
+#job-details #sec-06 th:first-child,
+#job-details #sec-06 td:first-child,
+#job-details #sec-07 th:first-child,
+#job-details #sec-07 td:first-child,
+#job-details #sec-08 th:first-child,
+#job-details #sec-08 td:first-child,
+#job-details #sec-10 th:first-child,
+#job-details #sec-10 td:first-child,
+#job-details #sec-14 th:first-child,
+#job-details #sec-14 td:first-child {
+  width: 38%;
+  text-align: left !important;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#job-details #sec-01 th:last-child,
+#job-details #sec-01 td:last-child,
+#job-details #sec-02 th:last-child,
+#job-details #sec-02 td:last-child,
+#job-details #sec-05 th:last-child,
+#job-details #sec-05 td:last-child,
+#job-details #sec-06 th:last-child,
+#job-details #sec-06 td:last-child,
+#job-details #sec-08 th:last-child,
+#job-details #sec-08 td:last-child,
+#job-details #sec-10 th:last-child,
+#job-details #sec-10 td:last-child,
+#job-details #sec-14 th:last-child,
+#job-details #sec-14 td:last-child {
+  text-align: left !important;
+}
+
+/* S.No / Step Index Columns — CENTER */
+#job-details #sec-04 th:first-child,
+#job-details #sec-04 td:first-child,
+#job-details #sec-12 th:first-child,
+#job-details #sec-12 td:first-child,
+#job-details #sec-13 th:first-child,
+#job-details #sec-13 td:first-child {
+  width: 88px;
+  text-align: center !important;
+  font-weight: 800;
+  color: #0b2a66;
+  white-space: nowrap;
+}
+
+/* Numeric Columns — RIGHT (tabular-nums) */
+#job-details #sec-03 th:last-child,
+#job-details #sec-03 td:last-child,
+#job-details #sec-07 th:last-child,
+#job-details #sec-07 td:last-child,
+#job-details #sec-09 th:nth-child(2),
+#job-details #sec-09 td:nth-child(2),
+#job-details #sec-09 th:nth-child(3),
+#job-details #sec-09 td:nth-child(3),
+#job-details #sec-11 th:last-child,
+#job-details #sec-11 td:last-child {
+  width: 160px;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Pay Level Column — CENTER */
+#job-details #sec-11 th:nth-child(2),
+#job-details #sec-11 td:nth-child(2) {
+  width: 140px;
+  text-align: center !important;
+  white-space: nowrap;
+}
+
+/* Important Links Header & Button Column — Left Description / Center Fixed Button */
+#job-details #important-links th:first-child,
+#job-details #important-links td:first-child {
+  text-align: left !important;
+}
+#job-details #important-links th:last-child,
+#job-details #important-links td:last-child {
+  width: 280px;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* Keep AboutAuthor card free of generic section banner overrides */
+#job-details section[aria-label='About the Author and Publisher'] {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+#job-details section[aria-label='About the Author and Publisher'] > * {
+  margin: 0 !important;
+}
+
+/* Consistent Readable Typography Scale Across Job Details */
+#job-details section[aria-label='Recruitment Summary'] h1 {
+  font-size: 28px !important;
+  line-height: 1.28 !important;
+}
+@media (min-width: 640px) {
+  #job-details section[aria-label='Recruitment Summary'] h1 {
+    font-size: 32px !important;
+  }
+}
+#job-details section.card-motion > div:first-child:has(h2) h2 {
+  font-size: 18px !important;
+  line-height: 1.35 !important;
+}
+#job-details h3 {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  color: #0b2a66 !important;
+}
+#job-details p,
+#job-details li {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+#job-details th {
+  font-size: 12.5px !important;
+}
+#job-details td {
+  font-size: 14px !important;
+}
+#job-details #important-links tbody a {
+  font-size: 13px !important;
+}
+
 /* Mobile polish */
 @media (max-width: 640px) {
   #job-details section.card-motion > :not(:first-child) {
-    margin-left: 10px;
-    margin-right: 10px;
+    margin-left: 12px;
+    margin-right: 12px;
   }
   #job-details th,
   #job-details td {
-    padding: 7px 9px !important;
+    padding: 8px 10px !important;
     font-size: 12.5px !important;
   }
-  #job-details #important-links tbody td:last-child {
+  #job-details #sec-03 th:last-child,
+  #job-details #sec-03 td:last-child,
+  #job-details #sec-07 th:last-child,
+  #job-details #sec-07 td:last-child,
+  #job-details #sec-09 th:nth-child(2),
+  #job-details #sec-09 td:nth-child(2),
+  #job-details #sec-09 th:nth-child(3),
+  #job-details #sec-09 td:nth-child(3),
+  #job-details #sec-11 th:last-child,
+  #job-details #sec-11 td:last-child,
+  #job-details #sec-11 th:nth-child(2),
+  #job-details #sec-11 td:nth-child(2) {
+    width: auto;
+  }
+  #job-details #important-links th:last-child,
+  #job-details #important-links td:last-child {
     width: 170px;
   }
   #job-details #important-links tbody a {

@@ -1,0 +1,191 @@
+/* AboutAuthor.css — Clean, Professional Editorial Publisher Card */
+
+.abc-author-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+}
+
+.abc-author-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #0b2a66 0%, #1e3a8a 100%);
+  border-bottom: 3px solid #f59e0b;
+  color: #ffffff;
+}
+
+.abc-author-kicker {
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.abc-author-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #059669;
+  color: #ffffff;
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.abc-author-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .abc-author-body {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    padding: 22px 24px;
+    gap: 22px;
+  }
+}
+
+.abc-author-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.abc-author-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 3px solid #0b2a66;
+  box-shadow: 0 3px 10px rgba(11, 42, 102, 0.16);
+  background: #f1f5f9;
+  display: block;
+}
+
+.abc-author-monogram {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0b2a66 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-family: var(--font-headline);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 3px solid #dbeafe;
+  box-shadow: 0 3px 10px rgba(11, 42, 102, 0.16);
+}
+
+.abc-author-tick {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #059669;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+}
+
+.abc-author-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.abc-author-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.abc-author-role {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0b2a66;
+}
+
+.abc-author-bio {
+  margin: 4px 0 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #334155;
+  max-width: 720px;
+}
+
+.abc-author-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+@media (min-width: 640px) {
+  .abc-author-meta {
+    justify-content: flex-start;
+  }
+}
+
+.abc-author-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+  text-decoration: none;
+}
+
+.abc-author-email {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #0b2a66;
+  font-weight: 700;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.abc-author-email:hover {
+  background: #0b2a66;
+  border-color: #0b2a66;
+  color: #ffffff;
+}

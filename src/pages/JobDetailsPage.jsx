@@ -217,39 +217,19 @@ export default function JobDetailsPage({
       {/* Hero Header Card */}
       <section
         aria-label="Recruitment Summary"
-        className="card-motion rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/85 shadow-[0_1px_3px_rgba(15,23,42,0.06)] p-5 sm:p-6 flex flex-col gap-4"
+        className="card-motion rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/85 shadow-[0_1px_3px_rgba(15,23,42,0.06)] p-5 sm:p-6 flex flex-col gap-2"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-success-container text-on-success-container font-label text-[11px] font-bold uppercase tracking-wide">
-              {details.badge}
-            </span>
-            {details.secondaryBadges?.map((label) => (
-              <span
-                key={label}
-                className="inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-[11px] font-semibold"
-              >
-                {label}
-              </span>
-            ))}
-          </div>
-          {formatJobPostedTime(job, { includeYear: true }) && (
-            <span className="inline-flex items-center gap-1 font-body text-xs text-light-on-surface-variant tabular-nums">
-              <Clock className="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true" />
-              Posted: {formatJobPostedTime(job, { includeYear: true })}
-            </span>
-          )}
-        </div>
-
         <div className="flex flex-col gap-1.5">
           <h1 className="font-headline text-[26px] sm:text-[34px] leading-[34px] sm:leading-[42px] font-extrabold tracking-tight text-light-on-surface text-balance">
             {details.heroTitle}
           </h1>
         </div>
-
-        <p className="font-body text-xs text-light-tertiary bg-light-surface-container-low px-3.5 py-2.5 rounded-lg border border-light-outline-variant/80">
-          {details.note}
-        </p>
+        {formatJobPostedTime(job, { includeYear: true }) && (
+          <span className="inline-flex items-center gap-1.5 font-body text-xs text-light-on-surface-variant tabular-nums">
+            <Clock className="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true" />
+            Posted: {formatJobPostedTime(job, { includeYear: true })}
+          </span>
+        )}
       </section>
 
       {/* 1. Recruitment Overview */}
@@ -932,7 +912,7 @@ export default function JobDetailsPage({
                 <th className="py-2.5 px-3.5 font-label text-xs font-bold text-light-on-surface">
                   Description
                 </th>
-                <th className="py-2.5 px-3.5 font-label text-xs font-bold text-light-on-surface text-right">
+                <th className="py-2.5 px-3.5 font-label text-xs font-bold text-light-on-surface text-center">
                   Link
                 </th>
               </tr>
@@ -940,15 +920,15 @@ export default function JobDetailsPage({
             <tbody className="divide-y divide-light-outline-variant/70">
               {(details.importantLinks || []).map((link) => (
                 <tr key={link.description}>
-                  <td className="py-3 px-3.5 font-medium text-light-on-surface">
+                  <td className="py-3 px-3.5 font-medium text-light-on-surface text-left">
                     {link.description}
                   </td>
-                  <td className="py-3 px-3.5 text-right">
+                  <td className="py-3 px-3.5 text-center">
                     <a
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-between gap-2 w-[232px] h-9.5 px-3.5 rounded-lg font-label text-xs font-semibold transition-colors whitespace-nowrap ${
+                      className={`inline-flex items-center justify-center gap-2 rounded-md font-label text-xs font-semibold transition-colors whitespace-nowrap mx-auto ${
                         link.variant === 'primary'
                           ? 'bg-light-primary hover:bg-light-primary-container text-white'
                           : link.variant === 'soft'
@@ -973,6 +953,16 @@ export default function JobDetailsPage({
 
       {/* About the Author & Publisher */}
       <AboutAuthor embedded />
+
+      {/* Final Verification Disclaimer */}
+      {details.note && (
+        <p
+          role="note"
+          className="font-body text-sm text-amber-950 bg-amber-50 border border-amber-300 border-l-4 border-l-amber-600 px-4 py-3 rounded-md"
+        >
+          {details.note}
+        </p>
+      )}
     </main>
   );
 }

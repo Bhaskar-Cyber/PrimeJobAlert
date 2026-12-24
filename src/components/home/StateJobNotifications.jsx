@@ -11,11 +11,14 @@ const BADGE_CLASS = {
 };
 
 export default function StateJobNotifications({ jobs = [], onViewJob, onViewAll }) {
-  const stateJobs = jobs.filter(
-    (j) =>
+  const stateJobs = jobs.filter((j) => {
+    const isState =
       Boolean(String(j.state || '').trim()) ||
-      String(j.sector || '').toLowerCase() === 'state-govt'
-  );
+      String(j.sector || '').toLowerCase() === 'state-govt';
+    if (!isState) return false;
+    const status = getJobDeadlineStatus(j);
+    return status.days === null || status.days >= 0;
+  });
 
   return (
     <section className="abc-sec" aria-labelledby="sjn-heading">
@@ -34,7 +37,7 @@ export default function StateJobNotifications({ jobs = [], onViewJob, onViewAll 
         </div>
       ) : (
         <div className="abc-lj-grid" role="list">
-          {stateJobs.slice(0, 16).map((job) => {
+          {stateJobs.slice(0, 12).map((job) => {
             const status = getJobDeadlineStatus(job);
             const stateName = job.state ? job.state.replace(/-/g, ' ') : 'State Govt';
             return (
@@ -53,7 +56,7 @@ export default function StateJobNotifications({ jobs = [], onViewJob, onViewAll 
                   <span className="abc-lj-text">
                     {job.title}
                     <span className="abc-lj-inline-meta" style={{ textTransform: 'capitalize' }}>
-                      — {stateName}{job.vacancies ? ` | ${job.vacancies}` : ''}
+                      {stateName}{job.vacancies ? ` | ${job.vacancies}` : ''}
                     </span>
                   </span>
                 </span>

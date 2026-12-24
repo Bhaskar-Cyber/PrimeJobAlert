@@ -35,7 +35,7 @@ export default function AnswerKeys({ items = [], isDemo = false, onOpenItem, onV
                 <span className="abc-lj-text">
                   {item.title}
                   {item.field2Value && (
-                    <span className="abc-lj-inline-meta">— {item.field2Value}</span>
+                    <span className="abc-lj-inline-meta">{item.field2Value}</span>
                   )}
                 </span>
               </span>

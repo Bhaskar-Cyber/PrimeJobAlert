@@ -11,9 +11,13 @@ const BADGE_CLASS = {
 };
 
 export default function LatestJobs({ jobs = [], isDemo = false, loading = false, onViewJob, onViewAll }) {
-  const [visibleCount, setVisibleCount] = useState(20);
-  const shown = jobs.slice(0, visibleCount);
-  const hasMore = visibleCount < jobs.length;
+  const [visibleCount, setVisibleCount] = useState(12);
+  const openJobs = jobs.filter((job) => {
+    const status = getJobDeadlineStatus(job);
+    return status.days === null || status.days >= 0;
+  });
+  const shown = openJobs.slice(0, visibleCount);
+  const hasMore = visibleCount < openJobs.length;
 
   return (
     <section id="latest-jobs-sec" className="abc-sec" aria-labelledby="lj-heading">
@@ -29,8 +33,8 @@ export default function LatestJobs({ jobs = [], isDemo = false, loading = false,
 
       {loading ? (
         <div className="abc-empty-box">Loading latest job notifications...</div>
-      ) : jobs.length === 0 ? (
-        <div className="abc-empty-box">No matching government jobs found. Try clearing your search filter.</div>
+      ) : openJobs.length === 0 ? (
+        <div className="abc-empty-box">No active government jobs found. Try clearing your search filter.</div>
       ) : (
         <>
           <div className="abc-lj-grid" role="list">
@@ -55,7 +59,7 @@ export default function LatestJobs({ jobs = [], isDemo = false, loading = false,
                     <span className="abc-lj-text">
                       {job.title}
                       {extras.length > 0 && (
-                        <span className="abc-lj-inline-meta">— {extras.join(' | ')}</span>
+                        <span className="abc-lj-inline-meta">{extras.join(' | ')}</span>
                       )}
                     </span>
                   </span>
@@ -76,7 +80,7 @@ export default function LatestJobs({ jobs = [], isDemo = false, loading = false,
                 className="abc-lj-more-btn"
                 onClick={() => setVisibleCount((prev) => prev + 10)}
               >
-                Load More ({jobs.length - visibleCount} more)
+                Load More ({openJobs.length - visibleCount} more)
               </button>
             </div>
           )}

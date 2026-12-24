@@ -40,7 +40,7 @@ export default function ClosingSoonJobs({ jobs = [], onViewJob, onViewAll }) {
                 <span className="abc-lj-dot" style={{ background: '#b91c1c' }} aria-hidden="true" />
                 <span className="abc-lj-text">
                   {job.title}
-                  <span className="abc-lj-inline-meta">— Last Date: {job.lastDate}</span>
+                  <span className="abc-lj-inline-meta">Last Date: {job.lastDate}</span>
                 </span>
               </span>
               <span className="abc-cs-days">

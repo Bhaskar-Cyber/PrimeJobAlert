@@ -19,7 +19,7 @@ export default function LatestAdmitCards({ items = [], isDemo = false, onOpenIte
         <div className="abc-empty-box">No admit cards released right now.</div>
       ) : (
         <div className="abc-lj-grid" role="list">
-          {items.slice(0, 15).map((item) => (
+          {items.slice(0, 12).map((item) => (
             <a
               key={item.id}
               role="listitem"
@@ -35,7 +35,7 @@ export default function LatestAdmitCards({ items = [], isDemo = false, onOpenIte
                 <span className="abc-lj-text">
                   {item.title}
                   {item.field1Value && (
-                    <span className="abc-lj-inline-meta">— Exam: {item.field1Value}</span>
+                    <span className="abc-lj-inline-meta">Exam: {item.field1Value}</span>
                   )}
                 </span>
               </span>

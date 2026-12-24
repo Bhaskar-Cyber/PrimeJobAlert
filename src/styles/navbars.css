@@ -17,14 +17,14 @@ header > div:first-child > div {
   min-height: 70px !important;
 }
 
-/* Search Bar — Crisp High-Contrast White Input with Rotating Color Motion Ring ONLY */
+/* Search Bar — Crisp White Input with Subtle 2-Tone Moving Highlight Border */
 #nav-search-form .search-orbit {
   position: relative !important;
   overflow: hidden !important;
-  border-radius: 12px !important;
-  padding: 2.5px !important;
-  background: #0f254b !important;
-  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.24) !important;
+  border-radius: 11px !important;
+  padding: 2px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.22) !important;
 }
 
 #nav-search-form .search-orbit::before {
@@ -37,16 +37,14 @@ header > div:first-child > div {
   aspect-ratio: 1 / 1 !important;
   background: conic-gradient(
     from 0deg,
-    #fde047,
-    #f59e0b,
-    #ec4899,
-    #6366f1,
-    #38bdf8,
-    #2dd4bf,
-    #fde047
+    transparent 0deg,
+    transparent 230deg,
+    rgba(56, 189, 248, 0.75) 285deg,
+    rgba(251, 191, 36, 0.75) 330deg,
+    transparent 360deg
   ) !important;
   transform: translate(-50%, -50%) rotate(0deg) !important;
-  animation: pja-search-ring-spin 4s linear infinite !important;
+  animation: pja-search-ring-spin 5s linear infinite !important;
   pointer-events: none !important;
   z-index: 0 !important;
 }
@@ -65,15 +63,49 @@ header > div:first-child > div {
 #nav-search-form .pja-search-box {
   position: relative !important;
   z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
   background: #ffffff !important;
   border: none !important;
-  border-radius: 9.5px !important;
+  border-radius: 9px !important;
   height: 42px !important;
+  padding: 0 4px 0 0 !important;
   transition: box-shadow 180ms ease !important;
 }
 
 #nav-search-form .pja-search-box:focus-within {
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.32) !important;
+}
+
+#nav-search-form button[type='submit'],
+#nav-search-form .pja-search-btn {
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  border: none !important;
+  border-radius: 7px !important;
+  background: linear-gradient(135deg, #0b2a66 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+  box-shadow: 0 2px 6px rgba(11, 42, 102, 0.28) !important;
+  transition: transform 140ms ease, filter 140ms ease !important;
+}
+
+#nav-search-input {
+  height: 42px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding-left: 40px !important;
+  padding-right: 12px !important;
+  font-family: var(--font-body), 'Rubik', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #0f172a !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 /* Static clean circular border ring around logo icon (explicit pixel size, no Tailwind needed) */
@@ -143,20 +175,10 @@ header > div:first-child > div {
   }
 }
 
+/* Alignment & crisp spacing for Search button + remove unused kids keyframes */
 #nav-search-form svg:not(.pja-kids-scene) {
   color: #475569 !important;
-  left: 13px !important;
-}
-
-#nav-search-input {
-  height: 40px !important;
-  padding-left: 38px !important;
-  padding-right: 104px !important;
-  font-family: var(--font-body), 'Rubik', system-ui, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  color: #0f172a !important;
-  background: transparent !important;
+  left: 14px !important;
 }
 
 #nav-search-input::placeholder {
@@ -164,74 +186,9 @@ header > div:first-child > div {
   font-weight: 400 !important;
 }
 
-#nav-search-form button[type='submit'] {
-  height: 34px !important;
-  margin-right: 4px !important;
-  padding: 0 18px !important;
-  border-radius: 7px !important;
-  background: linear-gradient(135deg, #0b2a66 0%, #1d4ed8 100%) !important;
-  color: #ffffff !important;
-  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.015em !important;
-  box-shadow: 0 2px 6px rgba(11, 42, 102, 0.28) !important;
-  transition: transform 140ms ease, filter 140ms ease !important;
-}
-
 #nav-search-form button[type='submit']:hover {
   filter: brightness(1.12);
   transform: translateY(-1px);
-}
-
-/* Soft tinted playful children animation behind search text (never obstructs typing) */
-.pja-kids-scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.24;
-}
-
-.pja-kid-1 {
-  stroke: #0284c7 !important;
-  animation: pja-kids-drift 11s ease-in-out infinite, pja-kid-hop 0.75s ease-in-out infinite;
-}
-
-.pja-kid-2 {
-  stroke: #059669 !important;
-  animation: pja-kids-drift 11s ease-in-out infinite, pja-kid-hop 0.85s ease-in-out 0.25s infinite;
-}
-
-.pja-ball {
-  fill: #ea580c !important;
-  animation: pja-kids-drift 11s ease-in-out infinite, pja-ball-bounce 0.7s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
-}
-
-@keyframes pja-kids-drift {
-  0% { transform: translateX(0px); }
-  50% { transform: translateX(210px); }
-  100% { transform: translateX(0px); }
-}
-
-@keyframes pja-kid-hop {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -4px; }
-}
-
-@keyframes pja-ball-bounce {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -13px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pja-kid-1,
-  .pja-kid-2,
-  .pja-ball {
-    animation: none;
-  }
 }
 
 /* 2. Second Primary Navigation Bar */
@@ -324,13 +281,13 @@ nav[aria-label^='Filter '] button[aria-label^='Scroll'] {
   color: #fef3c7 !important;
 }
 
-/* Category Chips */
+/* Category Chips — slightly tighter horizontal spacing so more fit cleanly */
 nav[aria-label^='Browse exams'] button[aria-pressed],
 nav[aria-label^='Filter '] button[aria-pressed] {
   font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif !important;
-  font-size: 12.5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  padding: 5px 13px !important;
+  padding: 5px 11px !important;
   border-radius: 999px !important;
   transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease !important;
 }
@@ -363,6 +320,180 @@ nav[aria-label^='Filter '] button[aria-pressed='true'] {
 nav[aria-label^='Browse exams'] .border-l,
 nav[aria-label^='Filter '] .border-l {
   border-left-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Custom Styled States Dropdown Menu (replaces plain OS select) */
+.pja-states-wrap {
+  position: relative;
+}
+
+.pja-states-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  background: rgba(251, 191, 36, 0.16);
+  color: #fef3c7;
+  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.pja-states-btn:hover,
+.pja-states-btn.is-open {
+  background: #fde047;
+  border-color: #fde047;
+  color: #0b1f47;
+  box-shadow: 0 2px 10px rgba(251, 191, 36, 0.32);
+}
+
+.pja-states-btn.is-selected {
+  background: #fbbf24;
+  border-color: #fde047;
+  color: #0b1f47;
+  box-shadow: 0 2px 10px rgba(251, 191, 36, 0.36);
+}
+
+.pja-states-btn-label {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pja-states-chevron {
+  transition: transform 160ms ease;
+}
+.pja-states-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.pja-states-menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.3), 0 4px 12px rgba(15, 23, 42, 0.1);
+  z-index: 80;
+}
+
+.pja-states-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, #0b2a66 0%, #1d4ed8 100%);
+  border-bottom: 2.5px solid #fbbf24;
+  color: #ffffff;
+  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.pja-states-search-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 10px 6px;
+  padding: 0 10px;
+  height: 34px;
+  border-radius: 7px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+}
+.pja-states-search-box:focus-within {
+  border-color: #1d4ed8;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+.pja-states-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: #0f172a;
+  outline: none;
+}
+
+.pja-states-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 10px 12px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.pja-states-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: var(--font-label), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pja-states-opt span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pja-states-opt:hover {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  color: #0b2a66;
+}
+
+.pja-states-opt.active {
+  background: #0b2a66;
+  border-color: #0b2a66;
+  color: #fde047;
+  font-weight: 700;
+}
+
+.pja-states-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 14px 8px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .pja-states-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+  .pja-states-btn-label {
+    max-width: 74px;
+  }
+  .pja-states-menu {
+    width: min(320px, calc(100vw - 24px));
+  }
 }
 
 /* Mobile polish */

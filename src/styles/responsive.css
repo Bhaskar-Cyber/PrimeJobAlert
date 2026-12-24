@@ -239,7 +239,8 @@ th {
 }
 
 /* ==========================================================================
-   Consistent Left & Right Breathing Space Across ALL Pages
+   SINGLE UNIFIED ALIGNMENT RULER — Header, Navbars, Content & Footer
+   Logo == Home == All == Page Cards == Footer (exact left & right edges!)
    ========================================================================== */
 .abc-home-inner,
 #latest-jobs,
@@ -250,23 +251,18 @@ th {
 #job-details,
 .ps-shell,
 .tp-inner,
-main {
-  width: 100%;
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 22px !important;
-  padding-right: 22px !important;
-  box-sizing: border-box;
-}
-
-/* Keep navbar & footer inner containers aligned cleanly with page gutters */
+main,
 header > div > div,
 header nav > div,
 footer > div:first-child,
 footer > div:last-child > div {
-  padding-left: 22px !important;
-  padding-right: 22px !important;
+  width: 100% !important;
+  max-width: 1280px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  box-sizing: border-box !important;
 }
 
 @media (min-width: 641px) {
@@ -284,8 +280,8 @@ footer > div:last-child > div {
   header nav > div,
   footer > div:first-child,
   footer > div:last-child > div {
-    padding-left: 44px !important;
-    padding-right: 44px !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
   }
 }
 
@@ -304,45 +300,43 @@ footer > div:last-child > div {
   header nav > div,
   footer > div:first-child,
   footer > div:last-child > div {
-    padding-left: 72px !important;
-    padding-right: 72px !important;
+    padding-left: 48px !important;
+    padding-right: 48px !important;
   }
 }
 
-@media (min-width: 1440px) {
-  .abc-home-inner,
-  #latest-jobs,
-  #admit-card,
-  #results,
-  #answer-key,
-  #syllabus,
-  #job-details,
-  .ps-shell,
-  .tp-inner,
-  main,
-  header > div > div,
-  header nav > div,
-  footer > div:first-child,
-  footer > div:last-child > div {
-    padding-left: 96px !important;
-    padding-right: 96px !important;
-  }
-}
-
-/* Home & Free Tools keep outer <main> full-width background while inner containers hold the gutters */
+/* Home & Free Tools keep outer <main> full-width background while inner containers hold the aligned ruler */
 main#home,
 main#free-tools {
-  max-width: 100%;
+  max-width: 100% !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
 
-/* Large Widescreen Desktop Breathing Room */
+/* Center the search bar evenly between logo and avatar on desktop */
+#nav-search-form {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Remove extra horizontal offset inside 2nd & 3rd nav scroll rows so chips align flush with logo */
+#secondary-nav,
+header nav[aria-label^='Browse exams'] .overflow-x-auto,
+header nav[aria-label^='Filter '] .overflow-x-auto {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Large Widescreen Desktop keeps the exact same aligned 1280px ruler */
 @media (min-width: 1600px) {
   .abc-home-inner,
   .ps-shell,
-  .tp-inner {
-    max-width: 1280px;
+  .tp-inner,
+  header > div > div,
+  header nav > div,
+  footer > div:first-child,
+  footer > div:last-child > div {
+    max-width: 1280px !important;
   }
 }
 

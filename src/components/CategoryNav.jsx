@@ -1,6 +1,112 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, MapPin, Search } from 'lucide-react';
 import { INDIA_STATES } from '../data/portalData.js';
+
+function StatesDropdown({ selectedState, onStateSelect }) {
+  const [open, setOpen] = useState(false);
+  const [filterText, setFilterText] = useState('');
+  const wrapRef = useRef(null);
+  const searchRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    const t = window.setTimeout(() => searchRef.current?.focus(), 20);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+      window.clearTimeout(t);
+    };
+  }, [open]);
+
+  const activeLabel =
+    selectedState === 'all'
+      ? 'States'
+      : INDIA_STATES.find((st) => st.id === selectedState)?.label || 'States';
+
+  const q = filterText.trim().toLowerCase();
+  const visibleStates = q
+    ? INDIA_STATES.filter((st) => st.label.toLowerCase().includes(q))
+    : INDIA_STATES;
+
+  return (
+    <div ref={wrapRef} className="pja-states-wrap">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => {
+          setOpen((v) => !v);
+          setFilterText('');
+        }}
+        className={`pja-states-btn ${selectedState !== 'all' ? 'is-selected' : ''} ${open ? 'is-open' : ''}`}
+      >
+        <MapPin size={14} strokeWidth={2.4} aria-hidden="true" />
+        <span className="pja-states-btn-label">{activeLabel}</span>
+        <ChevronDown
+          size={14}
+          strokeWidth={2.5}
+          className={`pja-states-chevron ${open ? 'is-open' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <div role="listbox" aria-label="Select state" className="pja-states-menu">
+          <div className="pja-states-menu-head">
+            <MapPin size={13} aria-hidden="true" />
+            <span>Filter by State / UT</span>
+          </div>
+          <div className="pja-states-search-box">
+            <Search size={13} aria-hidden="true" />
+            <input
+              ref={searchRef}
+              type="text"
+              value={filterText}
+              onChange={(e) => setFilterText(e.target.value)}
+              placeholder="Search state..."
+              aria-label="Search state"
+            />
+          </div>
+          <div className="pja-states-grid">
+            {visibleStates.map((st) => {
+              const isAct = selectedState === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  role="option"
+                  aria-selected={isAct}
+                  className={`pja-states-opt ${isAct ? 'active' : ''}`}
+                  onClick={() => {
+                    onStateSelect(st.id);
+                    setOpen(false);
+                    setFilterText('');
+                  }}
+                >
+                  <span>{st.label}</span>
+                  {isAct && <Check size={13} strokeWidth={2.8} aria-hidden="true" />}
+                </button>
+              );
+            })}
+            {visibleStates.length === 0 && (
+              <div className="pja-states-empty">No matching state found.</div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function ScrollableNavRow({
   children,
@@ -210,38 +316,8 @@ export default function CategoryNav({
             </ScrollableNavRow>
 
             {onStateSelect && (
-              <div className="shrink-0 flex items-center pl-1.5 sm:pl-2 border-l border-white/20">
-                <label
-                  className={`relative inline-flex items-center gap-1 h-7 px-2 rounded-md border transition-colors cursor-pointer focus-within:ring-2 focus-within:ring-white/80 ${
-                    selectedState !== 'all'
-                      ? 'bg-[#f59e0b] border-[#fbbf24] text-slate-950 shadow-[0_2px_6px_rgba(245,158,11,0.35)]'
-                      : 'bg-[#fef3c7] border-[#f59e0b] text-[#78350f] hover:bg-[#fde68a]'
-                  }`}
-                >
-                  <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
-                  <span className="font-label text-[11px] sm:text-[11.5px] font-bold text-slate-950 leading-none whitespace-nowrap max-w-[72px] sm:max-w-[108px] truncate">
-                    {selectedState === 'all'
-                      ? 'States'
-                      : INDIA_STATES.find((st) => st.id === selectedState)?.label || 'States'}
-                  </span>
-                  <ChevronDown className="w-3 h-3 shrink-0 text-slate-800" strokeWidth={2.5} aria-hidden="true" />
-                  <select
-                    value={selectedState}
-                    onChange={(e) => onStateSelect(e.target.value)}
-                    aria-label="Select specific state"
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                  >
-                    {INDIA_STATES.map((st) => (
-                      <option
-                        key={st.id}
-                        value={st.id}
-                        className="bg-white text-slate-900 font-medium"
-                      >
-                        {st.id === 'all' ? 'States' : st.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+              <div className="shrink-0 flex items-center pl-2 sm:pl-2.5 border-l border-white/20">
+                <StatesDropdown selectedState={selectedState} onStateSelect={onStateSelect} />
               </div>
             )}
           </div>

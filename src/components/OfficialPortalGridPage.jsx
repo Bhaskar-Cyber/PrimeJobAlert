@@ -179,16 +179,7 @@ export default function OfficialPortalGridPage({
                   </dl>
                 </div>
 
-                <footer className="flex items-center gap-2">
-                  {onViewDetails && (
-                    <button
-                      type="button"
-                      onClick={() => onViewDetails(item)}
-                      className="inline-flex items-center justify-center h-8 sm:h-8.5 px-2.5 rounded-lg bg-slate-50 border border-slate-200/90 text-slate-700 hover:border-light-primary/45 hover:bg-blue-50/70 hover:text-light-primary font-label text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      Details
-                    </button>
-                  )}
+                <footer className="flex items-center">
                   <a
                     href={item.officialUrl}
                     target="_blank"

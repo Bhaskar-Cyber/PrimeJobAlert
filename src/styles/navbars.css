@@ -17,25 +17,106 @@ header > div:first-child > div {
   min-height: 70px !important;
 }
 
-/* Search Bar — Crisp High-Contrast White Input with Subtle Playful Animation */
+/* Search Bar — Crisp High-Contrast White Input with Rotating Color Ring */
 #nav-search-form .search-orbit {
-  border-radius: 10px !important;
-  padding: 0 !important;
-  background: transparent !important;
-  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.28) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  padding: 2.5px !important;
+  background: #0f254b !important;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.25) !important;
+}
+
+#nav-search-form .search-orbit::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 220% !important;
+  aspect-ratio: 1 / 1 !important;
+  background: conic-gradient(
+    from 0deg,
+    #fde047,
+    #f59e0b,
+    #ec4899,
+    #6366f1,
+    #38bdf8,
+    #2dd4bf,
+    #fde047
+  ) !important;
+  transform: translate(-50%, -50%) rotate(0deg) !important;
+  animation: pja-ring-spin 4s linear infinite !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
 }
 
 #nav-search-form .pja-search-box {
+  position: relative !important;
+  z-index: 1 !important;
   background: #ffffff !important;
-  border: 2px solid #cbd5e1 !important;
-  border-radius: 10px !important;
-  height: 44px !important;
-  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+  border: none !important;
+  border-radius: 9.5px !important;
+  height: 42px !important;
+  transition: box-shadow 180ms ease !important;
 }
 
 #nav-search-form .pja-search-box:focus-within {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35) !important;
+}
+
+/* Logo Rotating Multi-Color Motion Ring */
+.pja-logo-orbit {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  padding: 2px;
+  background: #0f254b;
+  box-shadow: 0 4px 14px rgba(251, 191, 36, 0.22);
+}
+
+.pja-logo-orbit::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    #fde047,
+    #f59e0b,
+    #ef4444,
+    #818cf8,
+    #38bdf8,
+    #2dd4bf,
+    #fde047
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: pja-ring-spin 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pja-logo-orbit-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px 4px 6px;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #091529 0%, #0f254b 100%);
+}
+
+@keyframes pja-ring-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav-search-form .search-orbit::before,
+  .pja-logo-orbit::before {
+    animation: none !important;
+  }
 }
 
 #nav-search-form svg:not(.pja-kids-scene) {

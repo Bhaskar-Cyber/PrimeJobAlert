@@ -116,9 +116,11 @@ export default function Navbar({
           <a
             href="#home"
             onClick={onBrandClick}
-            className="flex items-center min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
+            className="pja-logo-orbit flex items-center min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
-            <BrandLogo compactMobile />
+            <span className="pja-logo-orbit-inner">
+              <BrandLogo compactMobile />
+            </span>
           </a>
         )}
 

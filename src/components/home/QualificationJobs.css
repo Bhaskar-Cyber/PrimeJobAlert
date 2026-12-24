@@ -1,0 +1,46 @@
+/* QualificationJobs.css — Multi-Accent Tinted Pill Grid */
+.abc-sec:has(#ql-heading) {
+  border-color: #93c5fd;
+  border-left: 5px solid #1e40af;
+}
+.abc-sec:has(#ql-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+  border-bottom: 3px solid #93c5fd;
+}
+.abc-ql-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  background: #f8fafc;
+}
+@media (min-width: 640px) {
+  .abc-ql-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .abc-ql-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+}
+.abc-ql-btn {
+  padding: 11px 12px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #1d4ed8;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 130ms ease, background 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+.abc-ql-btn:nth-child(4n+1) { border-left-color: #1d4ed8; }
+.abc-ql-btn:nth-child(4n+2) { border-left-color: #0d9488; }
+.abc-ql-btn:nth-child(4n+3) { border-left-color: #7c3aed; }
+.abc-ql-btn:nth-child(4n+4) { border-left-color: #d97706; }
+.abc-ql-btn:hover,
+.abc-ql-btn.is-active {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}

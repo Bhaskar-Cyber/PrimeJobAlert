@@ -1,0 +1,39 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    name: Dependency & Secret Hygiene Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Frontend dependency check
+        run: |
+          if [ -f package-lock.json ]; then
+            npm audit --audit-level=high || true
+          else
+            echo "No package-lock.json present; skipping npm audit."
+          fi
+      - name: Python pip-audit check
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements.txt || true
+      - name: Basic secret leak guard
+        run: |
+          ! grep -rnIE "(AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----)" . --exclude-dir=.git --exclude-dir=node_modules

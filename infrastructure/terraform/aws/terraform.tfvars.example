@@ -1,0 +1,4 @@
+aws_region  = "ap-south-1"
+project_name = "alphabetacareers"
+environment  = "production"
+domain_name  = "YOUR_DOMAIN_HERE"

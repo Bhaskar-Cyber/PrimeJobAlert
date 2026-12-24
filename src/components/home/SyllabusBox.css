@@ -1,0 +1,22 @@
+/* SyllabusBox.css — Royal Purple Exam Pattern Theme */
+.abc-sec:has(#syl-heading) {
+  border-color: #d8b4fe;
+  border-left: 5px solid #7c3aed;
+}
+.abc-sec:has(#syl-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #4c1d95 0%, #7c3aed 100%);
+  border-bottom: 3px solid #ddd6fe;
+}
+.abc-sec:has(#syl-heading) .abc-lj-grid { background: #faf5ff; }
+.abc-sec:has(#syl-heading) .abc-lj-link-row {
+  background: #ffffff;
+  border-color: #e9d5ff;
+  border-left-color: #7c3aed;
+}
+.abc-sec:has(#syl-heading) .abc-lj-link-row:hover {
+  background: #f3e8ff;
+  border-color: #c084fc;
+  border-left-color: #4c1d95;
+}
+.abc-sec:has(#syl-heading) .abc-lj-text { color: #6d28d9; }
+.abc-sec:has(#syl-heading) .abc-lj-dot { background: #7c3aed !important; }

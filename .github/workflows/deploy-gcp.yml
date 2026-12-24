@@ -1,0 +1,41 @@
+name: Deploy GCP (Workload Identity Template)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Build & Deploy to GCP Cloud Run
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required GCP variables
+        run: |
+          if [ -z "${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}" ] || [ -z "${{ vars.GCP_SERVICE_ACCOUNT }}" ] || [ -z "${{ vars.GCP_PROJECT_ID }}" ]; then
+            echo "Configure GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT, and GCP_PROJECT_ID before running."
+            exit 1
+          fi
+      - name: Authenticate to GCP via Workload Identity
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Build Docker images
+        run: |
+          docker build -t alphabetacareers-frontend:ci -f Dockerfile .
+          docker build -t alphabetacareers-backend:ci -f backend/Dockerfile .
+      - name: Deploy note
+        run: |
+          echo "Push images to Artifact Registry and deploy to Cloud Run once provisioned via infrastructure/terraform/gcp."

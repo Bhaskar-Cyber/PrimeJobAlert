@@ -1,0 +1,6 @@
+{
+  "name": "AlpaBetaCarres",
+  "description": "AlpaBetaCarres ad-free React JSX career portal with Home, Latest Jobs, Admit Card, Results, Answer Key, and Syllabus pages backed by a Django and MongoDB API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

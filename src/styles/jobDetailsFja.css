@@ -1,0 +1,267 @@
+/* ==========================================================================
+   FreeJobAlert.com-style Bordered Recruitment Tables — Scoped to #job-details
+   Pure Normal CSS. Full cell borders, bold colored banner headers,
+   high-contrast alternating rows, and crisp left-label / right-value grids.
+   ========================================================================== */
+
+#job-details {
+  gap: 18px;
+}
+
+/* Section cards styled as crisp framed article blocks */
+#job-details section.card-motion {
+  border: 1.5px solid #94a3b8;
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* Keep the top Hero Summary Card padded nicely */
+#job-details section[aria-label='Recruitment Summary'] {
+  padding: 20px 22px;
+  gap: 14px;
+  border: 1.5px solid #0b2a66;
+  border-top: 5px solid #b91c1c;
+}
+
+/* Keep Safety Rules padded nicely */
+#job-details #safety-instructions {
+  padding: 18px 20px;
+  gap: 14px;
+}
+
+/* Edge-to-edge styled Stay Updated alert card */
+#job-details #stay-updated {
+  border: 1.5px solid #0d9488;
+  background: #f0fdfa;
+}
+#job-details #stay-updated > div:first-child {
+  background: linear-gradient(90deg, #102a36 0%, #0f766e 100%) !important;
+  border-bottom: 3px solid #2dd4bf !important;
+  padding: 12px 18px !important;
+  margin: 0 !important;
+}
+#job-details #stay-updated > div:first-child h2 {
+  color: #ffffff !important;
+  font-size: 17px !important;
+  margin: 0 !important;
+}
+#job-details #stay-updated > div:first-child p {
+  color: rgba(240, 253, 250, 0.9) !important;
+  margin: 2px 0 0 !important;
+}
+#job-details #stay-updated > div:last-child {
+  margin: 0 !important;
+  padding: 14px 18px !important;
+}
+
+/* Classic FreeJobAlert solid colored section banner headers */
+#job-details section.card-motion > div:first-child:has(h2) {
+  background: #0b2a66;
+  color: #ffffff;
+  border-bottom: 3px solid #f59e0b;
+  padding: 10px 16px;
+  margin: 0;
+}
+
+#job-details section.card-motion > div:first-child:has(h2) h2 {
+  color: #ffffff !important;
+  font-size: 17px !important;
+  letter-spacing: 0.01em;
+}
+
+#job-details section.card-motion > div:first-child:has(h2) svg {
+  color: #fde68a !important;
+}
+
+/* Distinct iconic FreeJobAlert header colors by section */
+#job-details #sec-02 > div:first-child { background: #b91c1c; border-bottom-color: #fde047; } /* Important Dates — Red */
+#job-details #sec-03 > div:first-child { background: #047857; border-bottom-color: #86efac; } /* Vacancy Details — Green */
+#job-details #sec-06 > div:first-child { background: #9a3412; border-bottom-color: #fdba74; } /* Age Limit — Deep Orange */
+#job-details #sec-07 > div:first-child { background: #6d28d9; border-bottom-color: #ddd6fe; } /* Application Fee — Purple */
+#job-details #sec-09 > div:first-child { background: #0369a1; border-bottom-color: #7dd3fc; } /* Exam Pattern — Sky Blue */
+#job-details #sec-10 > div:first-child { background: #0f766e; border-bottom-color: #5eead4; } /* Syllabus — Teal */
+#job-details #sec-11 > div:first-child { background: #15803d; border-bottom-color: #bbf7d0; } /* Salary — Forest Green */
+#job-details #important-links > div:first-child { background: #991b1b; border-bottom-color: #fde047; } /* Important Links — Crimson */
+
+/* Safety rules header strip */
+#job-details #safety-instructions > div:first-child {
+  background: #fef3c7 !important;
+  color: #78350f !important;
+  border-bottom: 2px solid #f59e0b !important;
+  margin: -18px -20px 4px;
+  padding: 10px 18px;
+}
+#job-details #safety-instructions > div:first-child h2 {
+  color: #78350f !important;
+}
+#job-details #safety-instructions > div:first-child svg {
+  color: #b45309 !important;
+}
+
+/* Body padding for section cards */
+#job-details section.card-motion > :not(:first-child) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+#job-details section.card-motion > :nth-child(2) {
+  margin-top: 14px;
+}
+#job-details section.card-motion > :last-child {
+  margin-bottom: 16px;
+}
+#job-details section[aria-label='Recruitment Summary'] > *,
+#job-details #safety-instructions > * {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#job-details section[aria-label='Recruitment Summary'] > :last-child,
+#job-details #safety-instructions > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Gap between sibling children inside padded sections */
+#job-details section.card-motion > :not(:first-child) + :not(:first-child) {
+  margin-top: 12px;
+}
+
+/* Classic FreeJobAlert Full-Bordered Tables */
+#job-details .overflow-x-auto {
+  border: none;
+  border-radius: 0;
+}
+
+#job-details table {
+  width: 100%;
+  border-collapse: collapse !important;
+  border: 1.5px solid #64748b !important;
+  font-size: 13.5px;
+  background: #ffffff;
+}
+
+#job-details thead tr {
+  background: #dbeafe !important;
+}
+
+#job-details #sec-02 thead tr { background: #fee2e2 !important; }
+#job-details #sec-03 thead tr { background: #dcfce7 !important; }
+#job-details #sec-06 thead tr { background: #ffedd5 !important; }
+#job-details #sec-07 thead tr { background: #ede9fe !important; }
+#job-details #sec-09 thead tr { background: #e0f2fe !important; }
+#job-details #sec-10 thead tr { background: #ccfbf1 !important; }
+#job-details #sec-11 thead tr { background: #dcfce7 !important; }
+#job-details #important-links thead tr { background: #fef2f2 !important; }
+
+#job-details th {
+  border: 1px solid #64748b !important;
+  padding: 9px 12px !important;
+  font-weight: 800 !important;
+  font-size: 12.5px !important;
+  color: #0f172a !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+#job-details td {
+  border: 1px solid #94a3b8 !important;
+  padding: 9px 12px !important;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+/* Signature FreeJobAlert zebra striping + hover highlight */
+#job-details tbody tr:nth-child(even) {
+  background: #f1f5f9 !important;
+}
+#job-details tbody tr:hover {
+  background: #fefce8 !important;
+}
+
+/* First column in 2-column label/value tables tinted subtly */
+#job-details #sec-01 tbody td:first-child,
+#job-details #sec-02 tbody td:first-child,
+#job-details #sec-06 tbody td:first-child,
+#job-details #sec-07 tbody td:first-child,
+#job-details #important-links tbody td:first-child {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Highlight Last Date row in crimson like FreeJobAlert */
+#job-details #sec-02 tbody tr:nth-child(3) td:last-child {
+  color: #b91c1c !important;
+  font-weight: 800 !important;
+}
+
+/* Bold Total row highlight in Vacancy & Exam Pattern */
+#job-details #sec-03 tbody tr:last-child,
+#job-details #sec-09 tbody tr:last-child {
+  background: #fef9c3 !important;
+  font-weight: 800 !important;
+}
+
+/* FreeJobAlert-style Important Links buttons — identical width & height */
+#job-details #important-links tbody td:last-child {
+  text-align: center;
+  width: 268px;
+}
+#job-details #important-links tbody a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 240px !important;
+  height: 40px !important;
+  min-width: 240px !important;
+  min-height: 40px !important;
+  max-width: 240px !important;
+  max-height: 40px !important;
+  padding: 0 14px !important;
+  box-sizing: border-box !important;
+  border-radius: 4px !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Make main recruitment title clearly prominent above the summary grid */
+#job-details section[aria-label='Recruitment Summary'] h1 {
+  color: #0b2a66;
+  font-size: 28px;
+  line-height: 1.28;
+}
+@media (min-width: 640px) {
+  #job-details section[aria-label='Recruitment Summary'] h1 {
+    font-size: 34px;
+  }
+}
+
+/* Mobile polish */
+@media (max-width: 640px) {
+  #job-details section.card-motion > :not(:first-child) {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  #job-details th,
+  #job-details td {
+    padding: 7px 9px !important;
+    font-size: 12.5px !important;
+  }
+  #job-details #important-links tbody td:last-child {
+    width: 170px;
+  }
+  #job-details #important-links tbody a {
+    width: 155px !important;
+    min-width: 155px !important;
+    max-width: 155px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    font-size: 12px !important;
+    padding: 0 10px !important;
+  }
+}

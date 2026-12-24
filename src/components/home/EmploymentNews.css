@@ -1,0 +1,13 @@
+/* EmploymentNews.css */
+.abc-en-list { display: flex; flex-direction: column; }
+.abc-en-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.abc-en-item:last-child { border-bottom: none; padding-bottom: 0; }
+.abc-en-title { margin: 0; font-family: var(--font-title); font-size: 14px; font-weight: 700; color: #0f172a; }
+.abc-en-meta { font-size: 12.5px; color: #64748b; margin-top: 2px; }

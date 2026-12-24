@@ -1,0 +1,49 @@
+/* OfficialPortals.css — Dark Steel Trust-Directory Theme */
+.abc-sec:has(#op-heading) {
+  border-color: #94a3b8;
+  border-left: 5px solid #0f172a;
+}
+.abc-sec:has(#op-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #0f172a 0%, #334155 100%);
+  border-bottom: 3px solid #fbbf24;
+}
+.abc-op-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  background: #f1f5f9;
+}
+@media (min-width: 640px) {
+  .abc-op-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+}
+.abc-op-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 13px;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #fbbf24;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 130ms ease, border-color 130ms ease, background 130ms ease, color 130ms ease;
+}
+.abc-op-card:hover {
+  background: #0f172a;
+  border-color: #0f172a;
+  border-top-color: #fbbf24;
+  color: #fde68a;
+  transform: translateY(-1px);
+}
+.abc-op-card small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 1px;
+}
+.abc-op-card:hover small { color: #cbd5e1; }

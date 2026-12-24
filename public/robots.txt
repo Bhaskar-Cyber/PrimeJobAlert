@@ -1,0 +1,8 @@
+# Update the Sitemap URL below to match your live custom domain after deployment.
+User-agent: *
+Allow: /
+
+Disallow: /admin-panel/
+Disallow: /api/
+
+Sitemap: https://alphabetacareers.com/sitemap.xml

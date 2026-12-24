@@ -1,0 +1,19 @@
+/* ExamCalendar.css */
+.abc-ec-wrap { width: 100%; overflow-x: auto; padding: 0 !important; }
+.abc-ec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.abc-ec-table th {
+  text-align: left;
+  padding: 9px 12px;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 12px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #cbd5e1;
+}
+.abc-ec-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+.abc-ec-table tr:last-child td { border-bottom: none; }
+.abc-ec-exam { font-weight: 700; color: #0f172a; }

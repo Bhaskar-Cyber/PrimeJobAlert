@@ -1,0 +1,41 @@
+name: Deploy AWS (OIDC Template)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Build & Deploy to AWS
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required secrets/variables
+        run: |
+          if [ -z "${{ vars.AWS_REGION }}" ] || [ -z "${{ vars.AWS_ROLE_TO_ASSUME }}" ]; then
+            echo "Configure AWS_REGION and AWS_ROLE_TO_ASSUME repository variables before running."
+            exit 1
+          fi
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Build Docker images (dry validation)
+        run: |
+          docker build -t alphabetacareers-frontend:ci -f Dockerfile .
+          docker build -t alphabetacareers-backend:ci -f backend/Dockerfile .
+      - name: Deploy note
+        run: |
+          echo "Push tagged images to ECR and update ECS/App Runner service once provisioned via infrastructure/terraform/aws."

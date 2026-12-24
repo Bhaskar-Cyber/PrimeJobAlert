@@ -1,0 +1,42 @@
+/* JoinChannelBar.css — Soft Emerald-to-Sky Alert Strip */
+.abc-jc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  background: linear-gradient(90deg, #ecfdf5 0%, #f0f9ff 100%);
+  border: 1px solid #6ee7b7;
+  border-left: 5px solid #059669;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.08);
+}
+.abc-jc-text {
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #064e3b;
+}
+.abc-jc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.abc-jc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+.abc-jc-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.abc-jc-wa { background: linear-gradient(135deg, #16a34a, #15803d); }
+.abc-jc-tg { background: linear-gradient(135deg, #0284c7, #0369a1); }

@@ -1,0 +1,76 @@
+/* ClosingSoonJobs.css — Urgent Crimson Deadline Alert Theme */
+#closing-soon-sec {
+  border-color: #fca5a5;
+  border-left: 5px solid #dc2626;
+  background: #fffafa;
+}
+#closing-soon-sec .abc-sec-head {
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 100%);
+  border-bottom: 3px solid #fde047;
+}
+#closing-soon-sec .abc-lj-grid {
+  background: #fff5f5;
+}
+#closing-soon-sec .abc-lj-link-row {
+  background: #ffffff;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+}
+#closing-soon-sec .abc-lj-link-row:nth-child(even) {
+  background: #fffafa;
+}
+#closing-soon-sec .abc-lj-link-row:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  border-left-color: #991b1b;
+}
+#closing-soon-sec .abc-lj-text { color: #991b1b; }
+#closing-soon-sec .abc-lj-link-row:hover .abc-lj-text { color: #7f1d1d; }
+#closing-soon-sec .abc-lj-dot { background: #dc2626; }
+
+.abc-cs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.abc-cs-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 16px;
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  border-radius: 8px;
+}
+@media (min-width: 640px) {
+  .abc-cs-row { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.abc-cs-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #7f1d1d;
+}
+.abc-cs-sub { font-size: 12.5px; color: #57534e; margin-top: 2px; }
+.abc-cs-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.abc-cs-days {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.abc-cs-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #991b1b;
+  background: #ffffff;
+  color: #991b1b;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.abc-cs-btn:hover { background: #991b1b; color: #ffffff; }

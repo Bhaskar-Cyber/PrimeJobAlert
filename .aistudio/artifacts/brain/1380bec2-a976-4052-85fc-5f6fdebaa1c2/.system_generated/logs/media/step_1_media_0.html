@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlpaBetaCarres Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: transparent;
+    }
+
+    @keyframes marquee-rtl {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-rtl 32s linear infinite;
+    }
+
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body>
+  <header class="w-full bg-white border-b border-slate-200 shadow-sm">
+    <!-- First Navigation Bar: Brand, Search Bar, Login -->
+    <div class="w-full bg-slate-900 text-white">
+      <div class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <!-- Brand / Web Name -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <span class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shadow-inner ring-1 ring-blue-400/30 group-hover:bg-blue-500 transition-colors">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3L2 9l10 6 10-6-10-6z" />
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+            </svg>
+          </span>
+          <span class="text-xl font-extrabold tracking-tight text-white">
+            AlpaBeta<span class="text-blue-400">Carres</span>
+          </span>
+        </a>
+
+        <!-- Search Bar -->
+        <form id="nav-search-form" class="flex-1 max-w-xl" role="search" onsubmit="handleSearch(event)">
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input
+              id="nav-search-input"
+              type="search"
+              placeholder="Search latest jobs, admit cards, results, syllabus..."
+              aria-label="Search AlpaBetaCarres"
+              class="w-full h-10 pl-10 pr-24 rounded-lg bg-slate-800/90 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
+            />
+            <button
+              type="submit"
+              class="absolute right-1.5 h-7 px-3.5 rounded-md bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-xs font-semibold text-white transition-colors cursor-pointer"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+
+        <!-- Login Action -->
+        <div class="flex items-center shrink-0">
+          <button
+            id="login-btn"
+            type="button"
+            onclick="handleLoginClick()"
+            class="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-white text-slate-900 hover:bg-blue-50 active:bg-slate-100 text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+            <span>Login</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Updates Ticker: Right-to-Left Scrolling Updates Directly Below First Nav -->
+    <div aria-label="Latest Updates Ticker" class="w-full bg-slate-50 border-b border-slate-200">
+      <div class="max-w-[1280px] mx-auto px-6 h-9 flex items-center gap-3 overflow-hidden">
+        <span class="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-0.5 rounded bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+          Updates
+        </span>
+        <div class="marquee-container relative flex-1 overflow-hidden">
+          <div class="marquee-track items-center gap-8 text-xs font-medium text-slate-700 whitespace-nowrap">
+            <!-- Set 1 -->
+            <div class="flex items-center gap-8 pr-8">
+              <a href="#latest-jobs" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-emerald-700">[Latest Jobs]</span>
+                <span>SSC CGL 2026 Notification Out — Apply Online Before 25 Jan</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#admit-card" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-blue-700">[Admit Card]</span>
+                <span>UPSC Civil Services Prelims Admit Card Released</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#results" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-indigo-700">[Results]</span>
+                <span>IBPS PO Final Result &amp; Scorecard Declared</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#answer-key" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-amber-700">[Answer Key]</span>
+                <span>RRB NTPC CBT-1 Official Answer Key Available Now</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#syllabus" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-slate-800">[Syllabus]</span>
+                <span>GATE 2027 Updated Subject-Wise Syllabus PDF</span>
+              </a>
+            </div>
+            <!-- Set 2 (seamless loop) -->
+            <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+              <a href="#latest-jobs" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-emerald-700">[Latest Jobs]</span>
+                <span>SSC CGL 2026 Notification Out — Apply Online Before 25 Jan</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#admit-card" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-blue-700">[Admit Card]</span>
+                <span>UPSC Civil Services Prelims Admit Card Released</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#results" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-indigo-700">[Results]</span>
+                <span>IBPS PO Final Result &amp; Scorecard Declared</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#answer-key" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-amber-700">[Answer Key]</span>
+                <span>RRB NTPC CBT-1 Official Answer Key Available Now</span>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="#syllabus" class="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors">
+                <span class="font-bold text-slate-800">[Syllabus]</span>
+                <span>GATE 2027 Updated Subject-Wise Syllabus PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Navigation Bar: Links in a Single Line -->
+    <nav aria-label="Primary Categories" class="w-full bg-white">
+      <div class="max-w-[1280px] mx-auto px-6 h-12 flex items-center justify-between">
+        <ul id="secondary-nav" class="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar">
+          <li>
+            <a href="#home" data-nav="Home" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-md text-sm font-semibold bg-blue-50 text-blue-700 transition-colors">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#latest-jobs" data-nav="Latest Jobs" class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-100 transition-colors">
+              <span>Latest Jobs</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Updated"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#admit-card" data-nav="Admit Card" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-100 transition-colors">
+              Admit Card
+            </a>
+          </li>
+          <li>
+            <a href="#results" data-nav="Results" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-100 transition-colors">
+              Results
+            </a>
+          </li>
+          <li>
+            <a href="#answer-key" data-nav="Answer Key" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-100 transition-colors">
+              Answer Key
+            </a>
+          </li>
+          <li>
+            <a href="#syllabus" data-nav="Syllabus" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-md text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-100 transition-colors">
+              Syllabus
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Centered Advertisement Banner -->
+  <section aria-label="Sponsored Advertisement" class="w-full bg-slate-100/80 border-b border-slate-200 py-3 px-6">
+    <div class="max-w-[1280px] mx-auto flex justify-center">
+      <div class="relative w-full max-w-[728px] h-[90px] rounded-lg bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border border-slate-700/60 shadow-sm px-6 flex items-center justify-between gap-4 overflow-hidden">
+        <span class="absolute top-1.5 right-2 px-1.5 py-0.5 rounded bg-slate-800/90 text-[10px] font-semibold uppercase tracking-wider text-slate-400 border border-slate-700">
+          Ad
+        </span>
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-lg bg-blue-600/20 border border-blue-400/30 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-white truncate">
+              All-in-One Mock Test Series 2026 — SSC, UPSC &amp; Banking
+            </p>
+            <p class="text-xs text-slate-300 truncate mt-0.5">
+              5,000+ chapter-wise tests, previous year papers &amp; instant rank analysis
+            </p>
+          </div>
+        </div>
+        <a
+          href="#ad-offer"
+          class="shrink-0 mr-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-sm transition-colors"
+        >
+          <span>Start Free Test</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const navLinks = document.querySelectorAll('#secondary-nav .nav-link');
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navLinks.forEach((item) => {
+          item.classList.remove('bg-blue-50', 'text-blue-700', 'font-semibold');
+          item.classList.add('text-slate-700', 'font-medium');
+        });
+        link.classList.remove('text-slate-700', 'font-medium');
+        link.classList.add('bg-blue-50', 'text-blue-700', 'font-semibold');
+      });
+    });
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const input = document.getElementById('nav-search-input');
+      if (input.value.trim()) {
+        input.blur();
+      } else {
+        input.focus();
+      }
+    }
+
+    function handleLoginClick() {
+      const btn = document.getElementById('login-btn');
+      btn.classList.add('ring-2', 'ring-blue-400');
+      setTimeout(() => btn.classList.remove('ring-2', 'ring-blue-400'), 300);
+    }
+  </script>
+</body>
+</html>

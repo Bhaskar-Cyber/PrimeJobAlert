@@ -1,0 +1,29 @@
+/* StateJobNotifications.css — Warm Saffron / Amber Theme */
+.abc-sec:has(#sjn-heading) {
+  border-color: #fcd34d;
+  border-left: 5px solid #d97706;
+}
+.abc-sec:has(#sjn-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #92400e 0%, #d97706 100%);
+  border-bottom: 3px solid #fef08a;
+}
+.abc-sec:has(#sjn-heading) .abc-lj-grid { background: #fffbeb; }
+.abc-sec:has(#sjn-heading) .abc-lj-link-row {
+  background: #ffffff;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+}
+.abc-sec:has(#sjn-heading) .abc-lj-link-row:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  border-left-color: #92400e;
+}
+.abc-sec:has(#sjn-heading) .abc-lj-text { color: #92400e; }
+.abc-sec:has(#sjn-heading) .abc-lj-dot { background: #d97706; }
+
+.abc-sjn-note {
+  padding: 18px 20px;
+  font-size: 13.5px;
+  color: #78350f;
+  background: #fffbeb;
+}

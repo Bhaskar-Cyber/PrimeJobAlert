@@ -1,0 +1,31 @@
+/* EducationUpdates.css — Berry / Plum Academic Theme */
+.abc-sec:has(#edu-heading) {
+  border-color: #f9a8d4;
+  border-left: 5px solid #be185d;
+}
+.abc-sec:has(#edu-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #831843 0%, #be185d 100%);
+  border-bottom: 3px solid #fbcfe8;
+}
+.abc-edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #fdf2f8;
+}
+@media (min-width: 640px) {
+  .abc-edu-list { padding: 16px 20px; gap: 9px; }
+}
+.abc-sec:has(#edu-heading) .abc-lj-link-row {
+  background: #ffffff;
+  border-color: #fbcfe8;
+  border-left-color: #be185d;
+}
+.abc-sec:has(#edu-heading) .abc-lj-link-row:hover {
+  background: #fce7f3;
+  border-color: #f472b6;
+  border-left-color: #831843;
+}
+.abc-sec:has(#edu-heading) .abc-lj-text { color: #9d174d; }
+.abc-sec:has(#edu-heading) .abc-lj-dot { background: #be185d !important; }

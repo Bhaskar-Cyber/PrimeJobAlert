@@ -1,0 +1,22 @@
+/* LatestAdmitCards.css — Deep Indigo Hall-Ticket Theme */
+.abc-sec:has(#ac-heading) {
+  border-color: #c7d2fe;
+  border-left: 5px solid #4f46e5;
+}
+.abc-sec:has(#ac-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #312e81 0%, #4f46e5 100%);
+  border-bottom: 3px solid #a5b4fc;
+}
+.abc-sec:has(#ac-heading) .abc-lj-grid { background: #f5f3ff; }
+.abc-sec:has(#ac-heading) .abc-lj-link-row {
+  background: #ffffff;
+  border-color: #c7d2fe;
+  border-left-color: #4f46e5;
+}
+.abc-sec:has(#ac-heading) .abc-lj-link-row:hover {
+  background: #e0e7ff;
+  border-color: #818cf8;
+  border-left-color: #312e81;
+}
+.abc-sec:has(#ac-heading) .abc-lj-text { color: #3730a3; }
+.abc-sec:has(#ac-heading) .abc-lj-dot { background: #4f46e5 !important; }

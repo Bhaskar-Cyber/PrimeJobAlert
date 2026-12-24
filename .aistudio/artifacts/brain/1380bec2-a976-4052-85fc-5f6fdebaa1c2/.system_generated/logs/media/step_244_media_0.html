@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlpaBetaCarres — Forgot Password</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-slate': '#0F172A',
+        'on-brand-slate': '#FFFFFF',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes marquee-rtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-rtl 32s linear infinite;
+    }
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- App Shell Header -->
+  <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <!-- First Navigation Bar: Brand, Search Bar, Login -->
+    <div class="w-full bg-brand-slate text-on-brand-slate">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="w-9 h-9 rounded bg-light-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-light-on-primary-container text-title-lg" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-brand-slate tracking-tight">
+            AlpaBeta<span class="text-light-inverse-primary">Carres</span>
+          </span>
+        </a>
+
+        <form id="nav-search-form" class="flex-1 max-w-xl" role="search" onsubmit="handleNavSearch(event)">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-inverse-on-surface text-title-lg pointer-events-none" aria-hidden="true">search</span>
+            <input id="nav-search-input" type="search" placeholder="Search latest jobs, admit cards, results, syllabus..." aria-label="Search AlpaBetaCarres" class="w-full h-10 pl-10 pr-24 rounded bg-light-inverse-surface border border-light-outline text-body-md text-light-inverse-on-surface placeholder-light-outline-variant focus:outline-none focus:border-light-inverse-primary focus:ring-2 focus:ring-light-primary-container">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="absolute right-1.5 h-7 px-3.5 rounded-sm bg-light-primary-container hover:bg-light-primary text-light-on-primary-container font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Search</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="flex items-center shrink-0">
+          <a id="login-btn" href="#login" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm h-10 px-4 rounded bg-light-surface-container-lowest text-brand-slate hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Updates Ticker Directly Below First Nav -->
+    <div aria-label="Latest Updates Ticker" class="w-full bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-9 flex items-center gap-gutter-md overflow-hidden">
+        <span class="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">
+          Updates
+        </span>
+        <div class="marquee-container relative flex-1 overflow-hidden">
+          <div class="marquee-track items-center gap-gutter-xl font-body text-body-sm text-light-on-surface whitespace-nowrap">
+            <div class="flex items-center gap-gutter-xl pr-8">
+              <a href="#latest-jobs" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-success">[Latest Jobs]</span>
+                <span>SSC CGL 2026 Notification Out — Apply Online Before 25 Jan</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#admit-card" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-primary">[Admit Card]</span>
+                <span>UPSC Civil Services Prelims Admit Card Released</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#results" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-secondary">[Results]</span>
+                <span>IBPS PO Final Result &amp; Scorecard Declared</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#answer-key" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-tertiary">[Answer Key]</span>
+                <span>RRB NTPC CBT-1 Official Answer Key Available Now</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#syllabus" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-on-surface">[Syllabus]</span>
+                <span>GATE 2027 Updated Subject-Wise Syllabus PDF</span>
+              </a>
+            </div>
+            <div class="flex items-center gap-gutter-xl pr-8" aria-hidden="true">
+              <a href="#latest-jobs" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-success">[Latest Jobs]</span>
+                <span>SSC CGL 2026 Notification Out — Apply Online Before 25 Jan</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#admit-card" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-primary">[Admit Card]</span>
+                <span>UPSC Civil Services Prelims Admit Card Released</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#results" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-secondary">[Results]</span>
+                <span>IBPS PO Final Result &amp; Scorecard Declared</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#answer-key" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-tertiary">[Answer Key]</span>
+                <span>RRB NTPC CBT-1 Official Answer Key Available Now</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#syllabus" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-on-surface">[Syllabus]</span>
+                <span>GATE 2027 Updated Subject-Wise Syllabus PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Navigation Bar: Single Line -->
+    <nav aria-label="Primary Categories" class="w-full bg-light-surface-container-lowest">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-12 flex items-center justify-between">
+        <ul id="secondary-nav" class="flex items-center gap-gutter-xs flex-nowrap overflow-x-auto">
+          <li>
+            <a href="#home" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#latest-jobs" class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Latest Jobs</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Updated" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#admit-card" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Admit Card</span>
+            </a>
+          </li>
+          <li>
+            <a href="#results" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Results</span>
+            </a>
+          </li>
+          <li>
+            <a href="#answer-key" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Answer Key</span>
+            </a>
+          </li>
+          <li>
+            <a href="#syllabus" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Syllabus</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Forgot Password Workspace -->
+  <main class="flex-1 w-full max-w-[1280px] mx-auto px-page-margin py-gutter-xl flex items-center justify-center">
+    <div class="w-full max-w-5xl rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Column: Account Recovery Info -->
+      <section aria-label="Account Recovery Information" class="lg:col-span-5 relative overflow-hidden bg-brand-slate text-on-brand-slate p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+        <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-light-primary-container/25 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -bottom-20 -left-16 w-56 h-56 rounded-full border border-light-inverse-primary/20 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm uppercase">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock_reset</span>
+              <span>Account Recovery</span>
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-brand-slate text-balance mt-1">
+              Reset your password in seconds.
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface">
+              Enter your registered mobile number and choose a strong new password to get back to your saved exams.
+            </p>
+          </div>
+
+          <ul class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline">
+            <li class="flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-inverse-surface border border-light-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-inverse-primary text-title-lg" aria-hidden="true">smartphone</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-brand-slate">Registered Mobile Match</span>
+                <span class="font-body text-body-sm text-light-inverse-on-surface">Use the 10-digit mobile number linked to your AlpaBetaCarres account.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-inverse-surface border border-light-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-inverse-primary text-title-lg" aria-hidden="true">bolt</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-brand-slate">Instant Password Update</span>
+                <span class="font-body text-body-sm text-light-inverse-on-surface">No waiting for SMS codes—set your new password right away.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-inverse-surface border border-light-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-inverse-primary text-title-lg" aria-hidden="true">shield</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-brand-slate">Keep Your Account Secure</span>
+                <span class="font-body text-body-sm text-light-inverse-on-surface">Choose at least 6 characters combining letters and numbers.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="relative pt-gutter-md border-t border-light-outline flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-light-inverse-primary uppercase">Candidate Support</span>
+          <span class="font-body text-body-sm text-light-inverse-on-surface">SSC · UPSC · Banking · RRB</span>
+        </div>
+      </section>
+
+      <!-- Right Column: Reset Password Form -->
+      <section aria-label="Reset Password Form" class="lg:col-span-7 p-gutter-xl flex flex-col justify-center gap-gutter-lg">
+
+        <div class="flex items-center justify-between">
+          <a href="#login" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Login</span>
+          </a>
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Password Reset</span>
+        </div>
+
+        <!-- Status Feedback Banner (hidden until action) -->
+        <div id="reset-feedback" hidden role="status" class="rounded px-gutter-md py-3 flex items-center gap-gutter-sm font-body text-body-sm bg-success-container text-on-success-container">
+          <span id="reset-feedback-icon" class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+          <span id="reset-feedback-text">Password updated.</span>
+        </div>
+
+        <form id="forgot-password-form" class="flex flex-col gap-gutter-md" onsubmit="handleResetSubmit(event)">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Forgot your password?
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Enter your registered 10-digit mobile number and set a new password below.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reset-mobile" class="font-label text-label-md text-light-on-surface">
+              Registered Mobile Number
+            </label>
+            <div class="flex items-center">
+              <span class="inline-flex items-center justify-center gap-1 h-11 px-3.5 rounded-l bg-light-surface-container-low border border-r-0 border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+                <span>+91</span>
+              </span>
+              <input id="reset-mobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="Enter 10-digit registered mobile number" class="flex-1 h-11 px-3.5 rounded-r bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="new-password" class="font-label text-label-md text-light-on-surface">
+              New Password
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-light-outline text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="new-password" type="password" minlength="6" required placeholder="Minimum 6 characters" class="w-full h-11 pl-10 pr-11 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+              <button type="button" aria-label="Toggle new password visibility" onclick="togglePasswordVisibility(&#39;new-password&#39;, this)" class="absolute right-2.5 p-1 rounded-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="confirm-password" class="font-label text-label-md text-light-on-surface">
+              Confirm New Password
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-light-outline text-title-md pointer-events-none" aria-hidden="true" data-original-icon="lock_check">circle</span>
+              <input id="confirm-password" type="password" minlength="6" required placeholder="Re-enter your new password" class="w-full h-11 pl-10 pr-11 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+              <button type="button" aria-label="Toggle confirm password visibility" onclick="togglePasswordVisibility(&#39;confirm-password&#39;, this)" class="absolute right-2.5 p-1 rounded-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full h-11 mt-1 rounded bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change cursor-pointer">
+            <span>Update Password</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <p class="text-center font-body text-body-sm text-light-on-surface-variant pt-3 border-t border-light-outline-variant">
+            Remembered your password?
+            <a href="#login" class="font-label text-label-md text-light-primary hover:underline ml-1">
+              Login here
+            </a>
+          </p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Portal Footer -->
+  <footer class="w-full bg-brand-slate text-on-brand-slate border-t border-light-outline">
+    <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-brand-slate">
+          AlpaBeta<span class="text-light-inverse-primary">Carres</span>
+        </span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-on-surface">
+          — Verified Government Jobs, Admit Cards &amp; Exam Results
+        </span>
+      </div>
+      <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-gutter-md">
+        <a href="#home" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Home</a>
+        <a href="#latest-jobs" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Latest Jobs</a>
+        <a href="#admit-card" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Admit Card</a>
+        <a href="#results" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Results</a>
+        <a href="#answer-key" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Answer Key</a>
+        <a href="#syllabus" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Syllabus</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn?.querySelector('.material-symbols-outlined');
+      if (!input || !icon) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      icon.textContent = show ? 'visibility_off' : 'visibility';
+    }
+
+    function handleResetSubmit(e) {
+      e.preventDefault();
+      const mobile = (document.getElementById('reset-mobile')?.value || '').trim();
+      const p1 = document.getElementById('new-password')?.value || '';
+      const p2 = document.getElementById('confirm-password')?.value || '';
+      const box = document.getElementById('reset-feedback');
+      const icon = document.getElementById('reset-feedback-icon');
+      const text = document.getElementById('reset-feedback-text');
+      if (!box || !icon || !text) return;
+
+      if (p1 !== p2) {
+        box.classList.remove('bg-success-container', 'text-on-success-container');
+        box.classList.add('bg-light-error-container', 'text-light-on-error-container');
+        icon.textContent = 'error';
+        text.textContent = 'Passwords do not match. Please re-enter both fields.';
+      } else {
+        box.classList.remove('bg-light-error-container', 'text-light-on-error-container');
+        box.classList.add('bg-success-container', 'text-on-success-container');
+        icon.textContent = 'check_circle';
+        text.textContent = `Password updated for +91 ${mobile}. You can now sign in.`;
+      }
+      box.hidden = false;
+    }
+
+    function handleNavSearch(e) {
+      e.preventDefault();
+    }
+  </script>
+
+
+</body></html>

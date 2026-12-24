@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Distinct Card Styles for Every Portal Listing Page (Pure Normal CSS)
+   - #latest-jobs : Royal Navy Executive Job Card
+   - #admit-card  : Indigo Hall-Ticket Pass Card (dashed ticket divider)
+   - #results     : Forest Emerald Scorecard Card
+   - #answer-key  : Ocean Teal Verification Card
+   - #syllabus    : Royal Purple Study-Guide Card
+   ========================================================================== */
+
+/* Shared hover polish for all card grids */
+#latest-jobs article.card-motion,
+#admit-card article.card-motion,
+#results article.card-motion,
+#answer-key article.card-motion,
+#syllabus article.card-motion {
+  transition: transform 180ms ease, box-shadow 200ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+#latest-jobs article.card-motion:hover,
+#admit-card article.card-motion:hover,
+#results article.card-motion:hover,
+#answer-key article.card-motion:hover,
+#syllabus article.card-motion:hover {
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   1. LATEST JOBS — Royal Navy Left-Accent Card
+   -------------------------------------------------------------------------- */
+#latest-jobs article.card-motion {
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  border-left: 5px solid #1d4ed8;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.08);
+}
+#latest-jobs article.card-motion:hover {
+  background: #f8fbff;
+  border-color: #60a5fa;
+  border-left-color: #0b2a66;
+  box-shadow: 0 12px 24px -10px rgba(29, 78, 216, 0.28);
+}
+#latest-jobs article.card-motion::before { display: none; }
+#latest-jobs article.card-motion dl {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+}
+#latest-jobs article.card-motion footer button {
+  background: linear-gradient(90deg, #0b2a66 0%, #1d4ed8 100%);
+  border-radius: 999px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   2. ADMIT CARD — Indigo Hall-Ticket Pass Style (dashed tear-line)
+   -------------------------------------------------------------------------- */
+#admit-card article.card-motion {
+  border-radius: 12px;
+  border: 1px solid #c7d2fe;
+  border-top: 5px solid #4f46e5;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+}
+#admit-card article.card-motion:hover {
+  border-color: #818cf8;
+  border-top-color: #312e81;
+  box-shadow: 0 12px 26px -10px rgba(79, 70, 229, 0.3);
+}
+#admit-card article.card-motion::before { display: none; }
+#admit-card article.card-motion span.uppercase { color: #4338ca; }
+#admit-card article.card-motion dl {
+  background: #ffffff;
+  border: 1.5px dashed #a5b4fc;
+  border-radius: 8px;
+}
+#admit-card article.card-motion footer a {
+  background: linear-gradient(90deg, #312e81 0%, #4f46e5 100%);
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   3. RESULTS — Forest Emerald Scorecard Card
+   -------------------------------------------------------------------------- */
+#results article.card-motion {
+  border-radius: 8px;
+  border: 1px solid #86efac;
+  border-left: 5px solid #15803d;
+  border-top: 2px solid #4ade80;
+  background: #f8fef9;
+  box-shadow: 0 3px 10px rgba(21, 128, 61, 0.09);
+}
+#results article.card-motion:hover {
+  background: #f0fdf4;
+  border-color: #4ade80;
+  border-left-color: #14532d;
+  box-shadow: 0 12px 24px -10px rgba(21, 128, 61, 0.28);
+}
+#results article.card-motion::before { display: none; }
+#results article.card-motion span.uppercase { color: #15803d; }
+#results article.card-motion dl {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+}
+#results article.card-motion footer a {
+  background: linear-gradient(90deg, #14532d 0%, #16a34a 100%);
+  box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   4. ANSWER KEY — Ocean Teal Verification Card
+   -------------------------------------------------------------------------- */
+#answer-key article.card-motion {
+  border-radius: 14px;
+  border: 1px solid #99f6e4;
+  border-top: 4px solid #0d9488;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(13, 148, 136, 0.09);
+}
+#answer-key article.card-motion:hover {
+  background: #f0fdfa;
+  border-color: #2dd4bf;
+  border-top-color: #115e59;
+  box-shadow: 0 12px 26px -10px rgba(13, 148, 136, 0.28);
+}
+#answer-key article.card-motion::before { display: none; }
+#answer-key article.card-motion span.uppercase { color: #0f766e; }
+#answer-key article.card-motion dl {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+}
+#answer-key article.card-motion footer a {
+  background: linear-gradient(90deg, #115e59 0%, #0d9488 100%);
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   5. SYLLABUS — Royal Purple Exam-Guide Card
+   -------------------------------------------------------------------------- */
+#syllabus article.card-motion {
+  border-radius: 10px;
+  border: 1px solid #d8b4fe;
+  border-left: 5px solid #7c3aed;
+  background: #fcfaff;
+  box-shadow: 0 3px 11px rgba(124, 58, 237, 0.09);
+}
+#syllabus article.card-motion:hover {
+  background: #f5f3ff;
+  border-color: #a78bfa;
+  border-left-color: #4c1d95;
+  box-shadow: 0 12px 24px -10px rgba(124, 58, 237, 0.28);
+}
+#syllabus article.card-motion::before { display: none; }
+#syllabus article.card-motion span.uppercase { color: #6d28d9; }
+#syllabus article.card-motion dl {
+  background: #f3e8ff;
+  border: 1px solid #e9d5ff;
+  border-radius: 8px;
+}
+#syllabus article.card-motion footer a {
+  background: linear-gradient(90deg, #4c1d95 0%, #7c3aed 100%);
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);
+}
+
+/* Accent the Details outline button gently on each section */
+#admit-card article.card-motion footer button:hover {
+  color: #4338ca;
+  border-color: #818cf8;
+  background: #eef2ff;
+}
+#results article.card-motion footer button:hover {
+  color: #15803d;
+  border-color: #4ade80;
+  background: #f0fdf4;
+}
+#answer-key article.card-motion footer button:hover {
+  color: #0f766e;
+  border-color: #2dd4bf;
+  background: #f0fdfa;
+}
+#syllabus article.card-motion footer button:hover {
+  color: #6d28d9;
+  border-color: #a78bfa;
+  background: #f5f3ff;
+}

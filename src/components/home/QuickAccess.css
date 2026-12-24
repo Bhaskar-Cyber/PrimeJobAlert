@@ -1,0 +1,46 @@
+/* Compact FreeJobAlert-style horizontal Quick Access bar */
+.abc-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .abc-qa-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .abc-qa-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+}
+
+.abc-qa-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 10px;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  border-radius: 5px;
+  color: #0b2a66;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.abc-qa-card:hover {
+  border-color: #0b2a66;
+  background: #0b2a66;
+  color: #ffffff;
+}
+
+.abc-qa-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d4ed8;
+}
+.abc-qa-card:hover .abc-qa-icon {
+  color: #fde68a;
+}

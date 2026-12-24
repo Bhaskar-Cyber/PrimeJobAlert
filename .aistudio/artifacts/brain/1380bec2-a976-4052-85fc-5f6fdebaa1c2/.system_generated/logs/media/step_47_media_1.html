@@ -1,0 +1,776 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlpaBetaCarres — Latest Jobs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-slate': '#0F172A',
+        'on-brand-slate': '#FFFFFF',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes marquee-rtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-rtl 32s linear infinite;
+    }
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- App Shell Header (Identical to Home, Active Tab: Latest Jobs) -->
+  <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <!-- First Navigation Bar: Brand, Search Bar, Login -->
+    <div class="w-full bg-brand-slate text-on-brand-slate">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="w-9 h-9 rounded bg-light-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-light-on-primary-container text-title-lg" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-brand-slate tracking-tight">
+            AlpaBeta<span class="text-light-inverse-primary">Carres</span>
+          </span>
+        </a>
+
+        <form id="nav-search-form" class="flex-1 max-w-xl" role="search" onsubmit="handleSearch(event)">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-inverse-on-surface text-title-lg pointer-events-none" aria-hidden="true">search</span>
+            <input id="nav-search-input" type="search" placeholder="Search latest jobs, admit cards, results, syllabus..." aria-label="Search AlpaBetaCarres" oninput="filterJobCards(this.value)" class="w-full h-10 pl-10 pr-24 rounded bg-light-inverse-surface border border-light-outline text-body-md text-light-inverse-on-surface placeholder-light-outline-variant focus:outline-none focus:border-light-inverse-primary focus:ring-2 focus:ring-light-primary-container">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="absolute right-1.5 h-7 px-3.5 rounded-sm bg-light-primary-container hover:bg-light-primary text-light-on-primary-container font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Search</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="flex items-center shrink-0">
+          <button id="login-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" onclick="handleLoginClick()" class="inline-flex items-center gap-gutter-sm h-10 px-4 rounded bg-light-surface-container-lowest text-brand-slate hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Login</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Updates Ticker Directly Below First Nav -->
+    <div aria-label="Latest Updates Ticker" class="w-full bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-9 flex items-center gap-gutter-md overflow-hidden">
+        <span class="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">
+          Updates
+        </span>
+        <div class="marquee-container relative flex-1 overflow-hidden">
+          <div class="marquee-track items-center gap-gutter-xl font-body text-body-sm text-light-on-surface whitespace-nowrap">
+            <div class="flex items-center gap-gutter-xl pr-8">
+              <a href="#latest-jobs" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-success">[Latest Jobs]</span>
+                <span>SSC CGL 2026 Notification Out — Apply Online Before 25 Jan</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#admit-card" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-primary">[Admit Card]</span>
+                <span>UPSC Civil Services Prelims Admit Card Released</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#results" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-secondary">[Results]</span>
+                <span>IBPS PO Final Result &amp; Scorecard Declared</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#answer-key" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-tertiary">[Answer Key]</span>
+                <span>RRB NTPC CBT-1 Official Answer Key Available Now</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#syllabus" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-on-surface">[Syllabus]</span>
+                <span>GATE 2027 Updated Subject-Wise Syllabus PDF</span>
+              </a>
+            </div>
+            <div class="flex items-center gap-gutter-xl pr-8" aria-hidden="true">
+              <a href="#latest-jobs" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-success">[Latest Jobs]</span>
+                <span>SSC CGL 2026 Notification Out — Apply Online Before 25 Jan</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#admit-card" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-primary">[Admit Card]</span>
+                <span>UPSC Civil Services Prelims Admit Card Released</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#results" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-secondary">[Results]</span>
+                <span>IBPS PO Final Result &amp; Scorecard Declared</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#answer-key" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-tertiary">[Answer Key]</span>
+                <span>RRB NTPC CBT-1 Official Answer Key Available Now</span>
+              </a>
+              <span class="text-light-outline-variant">•</span>
+              <a href="#syllabus" class="inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">
+                <span class="font-label text-label-md text-light-on-surface">[Syllabus]</span>
+                <span>GATE 2027 Updated Subject-Wise Syllabus PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Navigation Bar: Single Line -->
+    <nav aria-label="Primary Categories" class="w-full bg-light-surface-container-lowest">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-12 flex items-center justify-between">
+        <ul id="secondary-nav" class="flex items-center gap-gutter-xs flex-nowrap overflow-x-auto">
+          <li>
+            <a href="#home" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#latest-jobs" class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg bg-light-surface-container text-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Latest Jobs</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Updated" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#admit-card" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Admit Card</span>
+            </a>
+          </li>
+          <li>
+            <a href="#results" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Results</span>
+            </a>
+          </li>
+          <li>
+            <a href="#answer-key" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Answer Key</span>
+            </a>
+          </li>
+          <li>
+            <a href="#syllabus" class="nav-link inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Syllabus</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Centered Advertisement Banner -->
+  <section aria-label="Sponsored Advertisement" class="w-full bg-light-surface-container-low border-b border-light-outline-variant py-3 px-page-margin">
+    <div class="max-w-[1280px] mx-auto flex justify-center">
+      <div class="relative w-full max-w-[728px] rounded bg-brand-slate border border-light-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <span class="absolute top-1.5 right-2 px-1.5 py-0.5 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm uppercase">
+          Ad
+        </span>
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-11 h-11 rounded bg-light-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-light-on-primary-container text-headline-md" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-brand-slate">
+              All-in-One Mock Test Series 2026 — SSC, UPSC &amp; Banking
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-on-surface mt-0.5">
+              5,000+ chapter-wise tests, previous year papers &amp; instant rank analysis
+            </p>
+          </div>
+        </div>
+        <a href="#ad-offer" class="shrink-0 mr-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-light-primary-container hover:bg-light-primary font-label text-label-md text-light-on-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Start Free Test</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Latest Jobs Content -->
+  <main id="latest-jobs" class="flex-1 w-full max-w-[1280px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Page Title & Sector Filter Bar -->
+    <section aria-label="Latest Jobs Header" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+          Latest Government &amp; PSU Jobs
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Verified recruitment notifications with vacancy counts, eligibility, and direct apply links.
+        </p>
+      </div>
+
+      <div id="sector-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by sector">
+        <button type="button" data-sector="all" onclick="filterBySector(&#39;all&#39;, this)" class="sector-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+          All (9)
+        </button>
+        <button type="button" data-sector="central" onclick="filterBySector(&#39;central&#39;, this)" class="sector-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+          Central Govt
+        </button>
+        <button type="button" data-sector="banking" onclick="filterBySector(&#39;banking&#39;, this)" class="sector-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+          Banking
+        </button>
+        <button type="button" data-sector="railways" onclick="filterBySector(&#39;railways&#39;, this)" class="sector-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+          Railways
+        </button>
+        <button type="button" data-sector="defence" onclick="filterBySector(&#39;defence&#39;, this)" class="sector-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+          Defence &amp; R&amp;D
+        </button>
+        <button type="button" data-sector="teaching" onclick="filterBySector(&#39;teaching&#39;, this)" class="sector-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+          Teaching
+        </button>
+      </div>
+    </section>
+
+    <!-- Job Cards Grid -->
+    <section aria-label="Job Listings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+      <!-- Job Card 1 -->
+      <article data-sector="central" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">Staff Selection Commission</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">New</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            SSC CGL 2026 Tier-1 Combined Graduate Level
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">17,727 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">25 Jan 2027</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Bachelor&#39;s Degree in any discipline</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-ssc-cgl" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-ssc-cgl" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 2 -->
+      <article data-sector="railways" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">Railway Recruitment Board</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">New</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            RRB Assistant Loco Pilot (ALP) CEN 01/2026
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">9,970 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">18 Jan 2027</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">10th Pass with ITI / Engineering Diploma</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-rrb-alp" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-rrb-alp" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 3 -->
+      <article data-sector="banking" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">State Bank of India</span>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Closing Soon</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            SBI Junior Associate (Customer Support &amp; Sales)
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">8,283 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-error tabular-nums">22 Dec 2026</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Graduation in any stream from recognized university</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-sbi-clerk" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-sbi-clerk" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 4 -->
+      <article data-sector="defence" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">UPSC Defence</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Active</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            UPSC NDA &amp; Naval Academy (I) Exam 2027
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">406 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">31 Dec 2026</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">12th Pass (Physics &amp; Math for Air Force / Navy)</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-upsc-nda" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-upsc-nda" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 5 -->
+      <article data-sector="defence" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">ISRO ICRB</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Active</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            ISRO Scientist / Engineer &#39;SC&#39; Recruitment 2026
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">303 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">12 Jan 2027</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">B.E. / B.Tech in Electronics, Mechanical or CS</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-isro-sc" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-isro-sc" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 6 -->
+      <article data-sector="teaching" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">DSSSB Delhi</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Active</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            DSSSB TGT &amp; PGT Teaching Recruitment 2026
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">5,118 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">08 Jan 2027</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Bachelor&#39;s / Master&#39;s Degree with B.Ed &amp; CTET</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-dsssb-tgt" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-dsssb-tgt" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 7 -->
+      <article data-sector="banking" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">IBPS Banking</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">New</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            IBPS RRB Officer Scale I &amp; Office Assistant
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">9,995 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">20 Jan 2027</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Bachelor&#39;s Degree + Local Language Proficiency</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-ibps-rrb" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-ibps-rrb" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 8 -->
+      <article data-sector="central" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">India Post</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Active</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            India Post Gramin Dak Sevak (GDS) Circle Cycle
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">21,413 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">15 Jan 2027</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">10th Class Pass (Merit-based selection)</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-india-post" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-india-post" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Job Card 9 -->
+      <article data-sector="railways" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="job-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">Railway RPF</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Active</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+            RPF Constable &amp; Sub-Inspector Recruitment
+          </h2>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vacancies</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4,660 Posts</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last Date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">28 Jan 2027</dd>
+            </div>
+            <div class="col-span-2 flex flex-col">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">10th Pass (Constable) / Graduation (SI)</dd>
+            </div>
+          </dl>
+        </div>
+        <footer class="flex items-center gap-gutter-sm pt-2">
+          <a href="#apply-rpf" class="flex-1 inline-flex items-center justify-center h-9 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Apply Online</span>
+          </a>
+          <a href="#details-rpf" class="inline-flex items-center justify-center h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Details</span>
+          </a>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Empty Filter / Search State -->
+    <div id="jobs-empty-state" hidden class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center">
+      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No matching job notifications</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Clear the search box or select All sectors to view every active job card.</p>
+    </div>
+  </main>
+
+  <!-- Portal Footer -->
+  <footer class="w-full bg-brand-slate text-on-brand-slate border-t border-light-outline">
+    <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-brand-slate">
+          AlpaBeta<span class="text-light-inverse-primary">Carres</span>
+        </span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-on-surface">
+          — Verified Government Jobs, Admit Cards &amp; Exam Results
+        </span>
+      </div>
+      <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-gutter-md">
+        <a href="#home" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Home</a>
+        <a href="#latest-jobs" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Latest Jobs</a>
+        <a href="#admit-card" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Admit Card</a>
+        <a href="#results" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Results</a>
+        <a href="#answer-key" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Answer Key</a>
+        <a href="#syllabus" class="font-label text-label-md text-light-inverse-on-surface hover:text-on-brand-slate">Syllabus</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    let activeSector = 'all';
+
+    function applyFilters() {
+      const q = (document.getElementById('nav-search-input')?.value || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.job-card');
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesSector = activeSector === 'all' || card.dataset.sector === activeSector;
+        const matchesSearch = !q || card.textContent.toLowerCase().includes(q);
+        const show = matchesSector && matchesSearch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      const empty = document.getElementById('jobs-empty-state');
+      if (empty) empty.hidden = visible > 0;
+    }
+
+    function filterBySector(sector, btn) {
+      activeSector = sector;
+      document.querySelectorAll('.sector-chip').forEach((chip) => {
+        chip.classList.remove('bg-light-primary', 'text-light-on-primary');
+        chip.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+      });
+      btn.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      applyFilters();
+    }
+
+    function filterJobCards() {
+      applyFilters();
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      applyFilters();
+    }
+
+    function handleLoginClick() {
+      const btn = document.getElementById('login-btn');
+      btn.classList.add('ring-2', 'ring-light-primary');
+      setTimeout(() => btn.classList.remove('ring-2', 'ring-light-primary'), 300);
+    }
+  </script>
+
+
+</body></html>

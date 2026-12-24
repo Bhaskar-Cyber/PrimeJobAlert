@@ -1,0 +1,16 @@
+/* DomainSafetyNotice.css — Verified Shield Mint Banner */
+.abc-safety-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: linear-gradient(90deg, #ecfdf5 0%, #f0fdf4 100%);
+  border: 1px solid #4ade80;
+  border-left: 5px solid #15803d;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #14532d;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.08);
+}
+.abc-safety-strip strong { color: #052e16; }

@@ -1,0 +1,22 @@
+/* LatestResults.css — Forest Emerald Results Theme */
+.abc-sec:has(#res-heading) {
+  border-color: #86efac;
+  border-left: 5px solid #15803d;
+}
+.abc-sec:has(#res-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #14532d 0%, #15803d 100%);
+  border-bottom: 3px solid #86efac;
+}
+.abc-sec:has(#res-heading) .abc-lj-grid { background: #f0fdf4; }
+.abc-sec:has(#res-heading) .abc-lj-link-row {
+  background: #ffffff;
+  border-color: #bbf7d0;
+  border-left-color: #15803d;
+}
+.abc-sec:has(#res-heading) .abc-lj-link-row:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+  border-left-color: #14532d;
+}
+.abc-sec:has(#res-heading) .abc-lj-text { color: #166534; }
+.abc-sec:has(#res-heading) .abc-lj-dot { background: #15803d !important; }

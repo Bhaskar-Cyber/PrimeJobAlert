@@ -1,0 +1,58 @@
+/* JobCategories.css — Charcoal Directory Cards with Vibrant Icon Badges */
+.abc-sec:has(#cat-heading) {
+  border-color: #cbd5e1;
+  border-left: 5px solid #334155;
+}
+.abc-sec:has(#cat-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #1f2937 0%, #475569 100%);
+  border-bottom: 3px solid #38bdf8;
+}
+.abc-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  background: #f1f5f9;
+}
+@media (min-width: 640px) {
+  .abc-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .abc-cat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
+}
+.abc-cat-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 130ms ease, border-color 130ms ease, background 130ms ease, color 130ms ease;
+}
+.abc-cat-item:hover {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  color: #0c4a6e;
+  transform: translateY(-1px);
+}
+.abc-cat-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: #e0f2fe;
+  color: #0369a1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.abc-cat-item:nth-child(3n+2) .abc-cat-ico { background: #dcfce7; color: #15803d; }
+.abc-cat-item:nth-child(3n+3) .abc-cat-ico { background: #ede9fe; color: #6d28d9; }
+.abc-cat-item:hover .abc-cat-ico { background: #0f172a; color: #38bdf8; }

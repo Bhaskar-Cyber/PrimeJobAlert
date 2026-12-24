@@ -1,0 +1,620 @@
+/* ==========================================================================
+   AlphaBetaCareers Home Page — Classic Modern Real-World Job Portal Style
+   Scoped exclusively to #home (Pure Normal CSS)
+   ========================================================================== */
+
+.jp-home {
+  flex: 1 1 0%;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .jp-home { padding: 20px 20px 36px; gap: 22px; }
+}
+@media (min-width: 1024px) {
+  .jp-home { padding: 22px 24px 40px; gap: 24px; }
+}
+
+/* ---------- 1. Live Ticker Bar ---------- */
+.jp-ticker {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.jp-ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.jp-ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #fef08a;
+  box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.8);
+  animation: jp-blink 1.6s ease-out infinite;
+}
+
+@keyframes jp-blink {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.75); }
+  70% { box-shadow: 0 0 0 6px rgba(254, 240, 138, 0); }
+}
+
+.jp-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 7px 14px;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+.jp-ticker-track::-webkit-scrollbar { display: none; }
+
+.jp-ticker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+  transition: color 150ms ease;
+}
+.jp-ticker-link:hover { color: #b91c1c; text-decoration: underline; }
+.jp-ticker-sep { color: #cbd5e1; user-select: none; }
+.jp-ticker-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* ---------- 2. Portal Hero Banner ---------- */
+.jp-hero {
+  background: linear-gradient(125deg, #0b1930 0%, #0f2c5c 52%, #0b4f6c 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 22px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.jp-hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f59e0b 0%, #ef4444 35%, #38bdf8 70%, #10b981 100%);
+}
+
+@media (min-width: 768px) {
+  .jp-hero { padding: 26px 28px; flex-direction: row; align-items: center; justify-content: space-between; gap: 28px; }
+}
+
+.jp-hero-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.jp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.jp-hero-title {
+  font-family: var(--font-headline);
+  font-size: 26px;
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+@media (min-width: 640px) { .jp-hero-title { font-size: 32px; } }
+
+.jp-hero-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: #dbeafe;
+  max-width: 620px;
+}
+
+.jp-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 4px;
+}
+
+.jp-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.jp-cat-pill:hover { background: #f59e0b; color: #0f172a; border-color: #fbbf24; transform: translateY(-1px); }
+
+.jp-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) { .jp-stats-row { width: 320px; } }
+
+.jp-stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  padding: 11px 14px;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.jp-stat-box:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.35); }
+.jp-stat-num { font-family: var(--font-headline); font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.jp-stat-lbl { font-family: var(--font-label); font-size: 12px; font-weight: 600; color: #bfdbfe; }
+
+/* ---------- 3. Hot Color-Coded Quick Tiles ---------- */
+.jp-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.jp-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-headline);
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.jp-section-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+
+.jp-hot-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 640px) { .jp-hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .jp-hot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+
+.jp-hot-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: #ffffff;
+  box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+.jp-hot-tile:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.42);
+}
+
+.jp-hot-0 { background: linear-gradient(135deg, #991b1b, #dc2626); }
+.jp-hot-1 { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+.jp-hot-2 { background: linear-gradient(135deg, #065f46, #059669); }
+.jp-hot-3 { background: linear-gradient(135deg, #9a3412, #ea580c); }
+.jp-hot-4 { background: linear-gradient(135deg, #5b21b6, #7c3aed); }
+.jp-hot-5 { background: linear-gradient(135deg, #115e59, #0d9488); }
+
+.jp-hot-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.jp-hot-badge {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.jp-hot-title {
+  font-family: var(--font-title);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: #ffffff;
+}
+.jp-hot-meta {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ---------- 4. Classic Framed Portal Columns ---------- */
+.jp-boards-3 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+@media (min-width: 1024px) { .jp-boards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.jp-boards-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+@media (min-width: 1024px) { .jp-boards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.jp-box {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.jp-box-jobs { border-color: #6ee7b7; }
+.jp-box-admit { border-color: #93c5fd; }
+.jp-box-results { border-color: #c4b5fd; }
+.jp-box-keys { border-color: #fcd34d; }
+.jp-box-syllabus { border-color: #5eead4; }
+
+.jp-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  color: #ffffff;
+}
+.jp-hdr-jobs { background: linear-gradient(90deg, #047857, #059669); }
+.jp-hdr-admit { background: linear-gradient(90deg, #1e40af, #2563eb); }
+.jp-hdr-results { background: linear-gradient(90deg, #5b21b6, #7c3aed); }
+.jp-hdr-keys { background: linear-gradient(90deg, #b45309, #d97706); }
+.jp-hdr-syllabus { background: linear-gradient(90deg, #0f766e, #0d9488); }
+
+.jp-box-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.jp-box-title {
+  font-family: var(--font-headline);
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.jp-box-count {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  white-space: nowrap;
+}
+.jp-box-hdr-link {
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+.jp-box-hdr-link:hover { opacity: 1; text-decoration: underline; }
+
+.jp-list { display: flex; flex-direction: column; flex: 1; }
+
+.jp-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
+  transition: background-color 140ms ease;
+}
+.jp-row:nth-child(even) { background: #f8fafc; }
+.jp-row:hover { background: #eff6ff; }
+.jp-row:last-child { border-bottom: none; }
+
+.jp-row-bullet { width: 6px; height: 6px; border-radius: 9999px; margin-top: 7px; flex-shrink: 0; }
+.jp-bul-jobs { background: #059669; }
+.jp-bul-admit { background: #2563eb; }
+.jp-bul-results { background: #7c3aed; }
+.jp-bul-keys { background: #d97706; }
+.jp-bul-syllabus { background: #0d9488; }
+
+.jp-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.jp-row-title {
+  font-family: var(--font-title);
+  font-size: 14.5px;
+  line-height: 1.38;
+  font-weight: 700;
+  color: #0b2a66;
+}
+.jp-row:hover .jp-row-title { color: #b91c1c; text-decoration: underline; }
+.jp-row-meta {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: #475569;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.jp-row-pill {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.jp-row-pill-jobs { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+.jp-row-pill-admit { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+.jp-row-pill-results { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+.jp-row-pill-keys { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.jp-row-pill-syllabus { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
+
+.jp-row-arrow { color: #94a3b8; flex-shrink: 0; margin-top: 2px; transition: transform 140ms ease, color 140ms ease; }
+.jp-row:hover .jp-row-arrow { color: #1d4ed8; transform: translateX(2px); }
+
+.jp-box-empty { padding: 24px 16px; text-align: center; font-size: 13px; color: #64748b; }
+
+.jp-box-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  font-family: var(--font-label);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0b2a66;
+  transition: background 140ms ease, color 140ms ease;
+}
+.jp-box-footer:hover { background: #0f172a; color: #ffffff; }
+
+.jp-empty-search {
+  background: #ffffff;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 36px 20px;
+  text-align: center;
+}
+.jp-empty-search strong { font-family: var(--font-title); font-size: 15px; color: #0f172a; display: block; }
+.jp-empty-search p { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+/* ---------- 5. Real-World Unique Home Features (Zero Duplicate Data) ---------- */
+.jp-feature-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jp-feature-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jp-feature-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-headline);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.jp-feature-sub {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.jp-qual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (min-width: 640px) { .jp-qual-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .jp-qual-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+
+.jp-qual-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 11px 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+.jp-qual-btn:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.jp-state-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.jp-state-pill {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.jp-state-pill:hover {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.jp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 768px) { .jp-steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.jp-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.jp-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-family: var(--font-headline);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jp-step-title {
+  font-family: var(--font-title);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.jp-step-desc {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: #475569;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.jp-dedup-note {
+  padding: 18px 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}

@@ -1,0 +1,17 @@
+node_modules
+dist
+.git
+.aistudio
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.zip
+*.log
+*.tfstate
+*.tfstate.*
+.terraform

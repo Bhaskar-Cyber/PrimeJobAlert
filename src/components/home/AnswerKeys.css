@@ -1,0 +1,22 @@
+/* AnswerKeys.css — Ocean Teal Theme */
+.abc-sec:has(#ak-heading) {
+  border-color: #99f6e4;
+  border-left: 5px solid #0d9488;
+}
+.abc-sec:has(#ak-heading) .abc-sec-head {
+  background: linear-gradient(90deg, #115e59 0%, #0d9488 100%);
+  border-bottom: 3px solid #5eead4;
+}
+.abc-sec:has(#ak-heading) .abc-lj-grid { background: #f0fdfa; }
+.abc-sec:has(#ak-heading) .abc-lj-link-row {
+  background: #ffffff;
+  border-color: #99f6e4;
+  border-left-color: #0d9488;
+}
+.abc-sec:has(#ak-heading) .abc-lj-link-row:hover {
+  background: #ccfbf1;
+  border-color: #2dd4bf;
+  border-left-color: #115e59;
+}
+.abc-sec:has(#ak-heading) .abc-lj-text { color: #0f766e; }
+.abc-sec:has(#ak-heading) .abc-lj-dot { background: #0d9488 !important; }

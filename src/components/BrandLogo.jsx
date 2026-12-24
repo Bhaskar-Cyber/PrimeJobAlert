@@ -5,56 +5,53 @@ export default function BrandLogo({ size = 'md', compactMobile = false }) {
 
   return (
     <span className="inline-flex items-center gap-2.5 sm:gap-3 min-w-0 group/brand select-none">
-      {/* Bold layered PJA monogram emblem */}
+      {/* New Shield/Alert PJA Emblem */}
       <span
         aria-hidden="true"
-        className={`relative shrink-0 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-[#38bdf8] via-[#4f46e5] to-[#f59e0b] p-[2px] shadow-[0_4px_16px_rgba(56,189,248,0.38)] transition-all duration-200 group-hover/brand:shadow-[0_6px_22px_rgba(56,189,248,0.55)] ${
-          isSmall ? 'w-9 h-9' : 'w-10 h-10 sm:w-11 sm:h-11'
+        className={`relative shrink-0 inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-[#fbbf24] via-[#f59e0b] to-[#38bdf8] p-[2px] shadow-[0_4px_14px_rgba(245,158,11,0.34)] transition-transform duration-200 group-hover/brand:scale-[1.04] ${
+          isSmall ? 'w-9 h-9' : 'w-11 h-11 sm:w-12 sm:h-12'
         }`}
       >
-        <span className="w-full h-full rounded-[10px] bg-gradient-to-br from-[#0c1c3e] via-[#132b5e] to-[#0a1631] flex items-center justify-center">
+        <span className="w-full h-full rounded-[10px] bg-gradient-to-br from-[#0b2a66] via-[#1d4ed8] to-[#0f766e] flex items-center justify-center">
           <span
-            className={`font-headline font-black tracking-[-0.06em] leading-none bg-gradient-to-br from-white via-[#bae6fd] to-[#fde68a] bg-clip-text text-transparent ${
-              isSmall ? 'text-[11px]' : 'text-[12.5px] sm:text-[14px]'
+            className={`font-headline font-black tracking-[-0.04em] leading-none text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${
+              isSmall ? 'text-[11px]' : 'text-[13px] sm:text-[15px]'
             }`}
           >
             PJA
           </span>
         </span>
+        {/* Live Alert Red Dot */}
+        <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-red-500 border-2 border-[#091529] shadow-sm" />
       </span>
 
-      {/* Prominent Big Prime Job Alert.com wordmark */}
+      {/* Prominent Prime Job Alert.com Wordmark + Tagline */}
       <span className="flex flex-col justify-center min-w-0">
         <span
-          className={`relative inline-flex items-baseline whitespace-nowrap leading-none ${
+          className={`inline-flex items-baseline whitespace-nowrap leading-none ${
             isSmall
               ? 'text-[18px]'
               : compactMobile
               ? 'text-[18px] sm:text-[26px]'
-              : 'text-[21px] sm:text-[26px]'
+              : 'text-[22px] sm:text-[27px]'
           }`}
         >
-          <span className="font-headline font-black tracking-[-0.03em] text-white">
+          <span className="font-headline font-black tracking-[-0.025em] text-[#fde047] drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]">
             Prime
           </span>
-          <span className="font-headline font-black tracking-[-0.03em] bg-gradient-to-r from-[#38bdf8] via-[#60a5fa] to-[#fde68a] bg-clip-text text-transparent ml-1.5">
+          <span className="font-headline font-black tracking-[-0.025em] text-white ml-1.5">
             Job Alert
           </span>
-          <span className="font-mono font-extrabold text-[11px] sm:text-[12px] tracking-[0.02em] text-[#fde68a] bg-white/12 border border-amber-300/45 rounded-md px-1.5 py-[2px] ml-1.5 leading-tight hidden sm:inline-block">
-            .com
-          </span>
-          <span className="font-mono font-bold text-[11px] text-[#fde68a] sm:hidden ml-[2px]">
+          <span className="font-mono font-extrabold text-[10.5px] sm:text-[12px] tracking-[0.02em] text-[#0b2a66] bg-[#fbbf24] rounded px-1.5 py-[2px] ml-1.5 leading-tight shadow-sm">
             .com
           </span>
         </span>
 
-        {/* Crisp permanent tri-tone brand signature line */}
-        <span
-          aria-hidden="true"
-          className={`mt-[4px] h-[2.5px] rounded-full bg-gradient-to-r from-[#38bdf8] via-[#818cf8] to-[#f59e0b] transition-all duration-200 ${
-            isSmall ? 'w-16 opacity-85' : 'w-24 sm:w-36 opacity-95 group-hover/brand:w-full'
-          }`}
-        />
+        {!isSmall && (
+          <span className="hidden sm:block mt-1 font-label text-[10.5px] font-semibold tracking-[0.09em] uppercase text-sky-200/90 leading-none">
+            Govt Jobs · Admit Cards · Results
+          </span>
+        )}
       </span>
     </span>
   );

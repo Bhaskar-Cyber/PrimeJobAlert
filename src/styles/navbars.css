@@ -1,22 +1,85 @@
 /* ==========================================================================
-   Polished Navigation Bars — Proper Sizing, Crisp Typography & Hover Effects
-   Covers:
-   1. Top Brand Bar (Navbar)
-   2. 2nd Primary Navigation Bar (#secondary-nav)
-   3. 3rd Category Chip Sub-Navigation Bar
+   Prime Job Alert.com — Flagship Navigation & Search Bar System
+   Visual Hierarchy:
+   1. Top Brand Bar     : Deep Midnight Navy (#091529 -> #0f254b) + White Search
+   2. 2nd Primary Nav   : Royal Blue (#0b2a66 -> #1b4499) + White Active Tab
+   3. 3rd Category Bar  : Crisp Light Slate (#f1f5f9) + Navy Active Chip
+   Typography: Plus Jakarta Sans (clean, crisp, high-contrast legibility)
    ========================================================================== */
 
 /* 1. Top Brand Bar */
+header > div:first-child {
+  background: linear-gradient(90deg, #091529 0%, #0f254b 55%, #0c1f3f 100%) !important;
+  border-bottom: 1px solid rgba(253, 224, 71, 0.28) !important;
+}
+
 header > div:first-child > div {
-  min-height: 68px;
+  min-height: 70px !important;
+}
+
+/* Search Bar — Crisp High-Contrast White Input with Subtle Playful Animation */
+#nav-search-form .search-orbit {
+  border-radius: 10px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.28) !important;
+}
+
+#nav-search-form .pja-search-box {
+  background: #ffffff !important;
+  border: 2px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  height: 44px !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+#nav-search-form .pja-search-box:focus-within {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28) !important;
+}
+
+#nav-search-form svg:not(.pja-kids-scene) {
+  color: #475569 !important;
+  left: 13px !important;
 }
 
 #nav-search-input {
-  font-size: 14px !important;
   height: 40px !important;
+  padding-left: 38px !important;
+  padding-right: 104px !important;
+  font-family: var(--font-body), 'Rubik', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #0f172a !important;
+  background: transparent !important;
 }
 
-/* Playful subtle animated children playing inside search bar */
+#nav-search-input::placeholder {
+  color: #64748b !important;
+  font-weight: 400 !important;
+}
+
+#nav-search-form button[type='submit'] {
+  height: 34px !important;
+  margin-right: 4px !important;
+  padding: 0 18px !important;
+  border-radius: 7px !important;
+  background: linear-gradient(135deg, #0b2a66 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+  box-shadow: 0 2px 6px rgba(11, 42, 102, 0.28) !important;
+  transition: transform 140ms ease, filter 140ms ease !important;
+}
+
+#nav-search-form button[type='submit']:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* Soft tinted playful children animation behind search text (never obstructs typing) */
 .pja-kids-scene {
   position: absolute;
   inset: 0;
@@ -24,18 +87,21 @@ header > div:first-child > div {
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.42;
+  opacity: 0.24;
 }
 
 .pja-kid-1 {
+  stroke: #0284c7 !important;
   animation: pja-kids-drift 11s ease-in-out infinite, pja-kid-hop 0.75s ease-in-out infinite;
 }
 
 .pja-kid-2 {
+  stroke: #059669 !important;
   animation: pja-kids-drift 11s ease-in-out infinite, pja-kid-hop 0.85s ease-in-out 0.25s infinite;
 }
 
 .pja-ball {
+  fill: #ea580c !important;
   animation: pja-kids-drift 11s ease-in-out infinite, pja-ball-bounce 0.7s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
 }
 
@@ -63,9 +129,15 @@ header > div:first-child > div {
   }
 }
 
-/* 2. Second Navigation Bar (Home, Latest Jobs, Admit Card, Results, Answer Key, Syllabus, Photo & PDF Tools, Free Tools) */
+/* 2. Second Primary Navigation Bar */
+nav[aria-label='Primary Categories'] {
+  background: linear-gradient(90deg, #0b2a66 0%, #153c88 55%, #0f3376 100%) !important;
+  border-bottom: 2px solid #f59e0b !important;
+  box-shadow: 0 3px 10px rgba(9, 21, 41, 0.18) !important;
+}
+
 nav[aria-label='Primary Categories'] > div {
-  height: 46px !important;
+  height: 48px !important;
 }
 
 #secondary-nav {
@@ -74,12 +146,14 @@ nav[aria-label='Primary Categories'] > div {
 
 #secondary-nav .nav-link {
   position: relative;
-  height: 34px !important;
-  padding: 0 15px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif !important;
   font-size: 13.5px !important;
   font-weight: 700 !important;
   letter-spacing: 0.015em !important;
   border-radius: 7px !important;
+  color: rgba(248, 250, 252, 0.94) !important;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease !important;
 }
 
@@ -88,7 +162,7 @@ nav[aria-label='Primary Categories'] > div {
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: 3px;
+  bottom: 4px;
   height: 2px;
   border-radius: 999px;
   background: #fde047;
@@ -111,57 +185,102 @@ nav[aria-label='Primary Categories'] > div {
   background: #ffffff !important;
   color: #0b2a66 !important;
   border-bottom: 3px solid #f59e0b !important;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24) !important;
+  box-shadow: 0 3px 10px rgba(9, 21, 41, 0.28) !important;
 }
 
-/* 3. Third Category Chip Sub-Navigation Bar */
+/* 3. Third Category Chip Sub-Navigation Bar — Distinct Ocean Teal Gradient */
 nav[aria-label^='Browse exams'],
 nav[aria-label^='Filter '] {
-  height: 44px !important;
+  background: linear-gradient(90deg, #0d5c63 0%, #0f766e 50%, #115e59 100%) !important;
+  border-bottom: 1px solid #0b4449 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(13, 92, 99, 0.18) !important;
 }
 
+nav[aria-label^='Browse exams'] > div,
+nav[aria-label^='Filter '] > div {
+  height: 46px !important;
+}
+
+/* Matching teal edge fades */
+nav[aria-label^='Browse exams'] [aria-hidden='true'].bg-gradient-to-r,
+nav[aria-label^='Filter '] [aria-hidden='true'].bg-gradient-to-r {
+  background: linear-gradient(to right, #0d5c63, transparent) !important;
+}
+nav[aria-label^='Browse exams'] [aria-hidden='true'].bg-gradient-to-l,
+nav[aria-label^='Filter '] [aria-hidden='true'].bg-gradient-to-l {
+  background: linear-gradient(to left, #115e59, transparent) !important;
+}
+
+/* Glass scroll arrows matching teal bar */
+nav[aria-label^='Browse exams'] button[aria-label^='Scroll'],
+nav[aria-label^='Filter '] button[aria-label^='Scroll'] {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+/* Category Chips */
 nav[aria-label^='Browse exams'] button[aria-pressed],
 nav[aria-label^='Filter '] button[aria-pressed] {
+  font-family: var(--font-headline), 'Plus Jakarta Sans', system-ui, sans-serif !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
   padding: 5px 13px !important;
-  border-radius: 6px !important;
+  border-radius: 999px !important;
   transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease !important;
+}
+
+nav[aria-label^='Browse exams'] button[aria-pressed='false'],
+nav[aria-label^='Filter '] button[aria-pressed='false'] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #f0fdfa !important;
 }
 
 nav[aria-label^='Browse exams'] button[aria-pressed='false']:hover,
 nav[aria-label^='Filter '] button[aria-pressed='false']:hover {
-  background: rgba(255, 255, 255, 0.24) !important;
-  border-color: rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #ffffff !important;
   transform: translateY(-1px);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
 }
 
 nav[aria-label^='Browse exams'] button[aria-pressed='true'],
 nav[aria-label^='Filter '] button[aria-pressed='true'] {
+  background: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  border-bottom: 2.5px solid #fbbf24 !important;
+  color: #0f766e !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24) !important;
 }
 
-/* Mobile sizing */
+/* States dropdown divider matches teal bar */
+nav[aria-label^='Browse exams'] .border-l,
+nav[aria-label^='Filter '] .border-l {
+  border-left-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Mobile polish */
 @media (max-width: 640px) {
   header > div:first-child > div {
-    min-height: 54px;
+    min-height: 58px !important;
   }
   nav[aria-label='Primary Categories'] > div {
-    height: 42px !important;
+    height: 44px !important;
   }
   #secondary-nav .nav-link {
-    height: 31px !important;
-    padding: 0 11px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
     font-size: 12.5px !important;
   }
-  nav[aria-label^='Browse exams'],
-  nav[aria-label^='Filter '] {
-    height: 40px !important;
+  nav[aria-label^='Browse exams'] > div,
+  nav[aria-label^='Filter '] > div {
+    height: 42px !important;
   }
   nav[aria-label^='Browse exams'] button[aria-pressed],
   nav[aria-label^='Filter '] button[aria-pressed] {
     font-size: 12px !important;
-    padding: 4px 10px !important;
+    padding: 4px 11px !important;
   }
 }

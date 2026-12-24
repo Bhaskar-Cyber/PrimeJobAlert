@@ -92,7 +92,7 @@ export default function Navbar({
                     if (e.key === 'Escape') setMobileSearchOpen(false);
                   }}
                   placeholder="Search jobs, admit cards, results..."
-                  aria-label="Search AlphaBetaCareers.com"
+                  aria-label="Search Prime Job Alert.com"
                   className="w-full h-8.5 pl-9 pr-14 rounded-[6.5px] bg-transparent text-[13px] text-light-inverse-on-surface placeholder:text-light-outline-variant focus:outline-none"
                 />
                 <button
@@ -129,9 +129,30 @@ export default function Navbar({
           onSubmit={onSearchSubmit}
         >
           <div className="search-orbit w-full shadow-[0_2px_12px_rgba(56,189,248,0.14)]">
-            <div className="relative flex items-center rounded-[6.5px] bg-[#142240]">
+            <div className="pja-search-box relative flex items-center rounded-[6.5px] bg-[#142240] overflow-hidden">
+              {/* Subtle animated children playing scene inside search bar */}
+              <svg
+                className="pja-kids-scene"
+                viewBox="0 0 380 42"
+                fill="none"
+                aria-hidden="true"
+              >
+                {/* Child 1 running/kicking */}
+                <g className="pja-kid-1" stroke="rgba(125,211,252,0.5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="40" cy="14" r="3.6" fill="rgba(125,211,252,0.35)" />
+                  <path d="M40 18 L40 28 M40 21 L33 25 M40 21 L47 24 M40 28 L34 36 M40 28 L47 35" />
+                </g>
+                {/* Bouncing ball */}
+                <circle className="pja-ball" cx="72" cy="32" r="3.4" fill="rgba(253,224,71,0.65)" />
+                {/* Child 2 jumping with arms up */}
+                <g className="pja-kid-2" stroke="rgba(167,243,208,0.5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="106" cy="14" r="3.6" fill="rgba(167,243,208,0.35)" />
+                  <path d="M106 18 L106 28 M106 20 L99 15 M106 20 L113 15 M106 28 L100 35 M106 28 L112 35" />
+                </g>
+              </svg>
+
               <Search
-                className="w-4 h-4 absolute left-3 text-light-inverse-on-surface/80 pointer-events-none"
+                className="w-4 h-4 absolute left-3 z-10 text-light-inverse-on-surface/85 pointer-events-none"
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -142,12 +163,12 @@ export default function Navbar({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search latest jobs, admit cards, results, syllabus..."
-                aria-label="Search AlphaBetaCareers.com"
-                className="w-full h-9 pl-9 pr-20 rounded-[6.5px] bg-transparent text-[13px] text-light-inverse-on-surface placeholder:text-light-outline-variant focus:outline-none"
+                aria-label="Search Prime Job Alert.com"
+                className="relative z-10 w-full h-10 pl-9 pr-20 rounded-[6.5px] bg-transparent text-[14px] text-light-inverse-on-surface placeholder:text-light-outline-variant focus:outline-none"
               />
               <button
                 type="submit"
-                className="absolute right-1 h-7 px-3 rounded bg-light-primary-container hover:bg-light-primary text-light-on-primary-container font-label text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="relative z-10 mr-1 h-7.5 px-3.5 rounded bg-light-primary-container hover:bg-light-primary text-light-on-primary-container font-label text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Search
               </button>

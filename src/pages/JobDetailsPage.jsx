@@ -106,7 +106,7 @@ export default function JobDetailsPage({
       hiringOrganization: {
         '@type': 'Organization',
         name: job.organization || 'Government Recruitment Board',
-        sameAs: job.officialUrl || 'https://alphabetacareers.com/',
+        sameAs: job.officialUrl || 'https://primejobalert.com/',
       },
       jobLocationType: 'TELECOMMUTE',
       applicantLocationRequirements: {
@@ -123,7 +123,7 @@ export default function JobDetailsPage({
     document.head.appendChild(script);
 
     const prevTitle = document.title;
-    document.title = `${job.title} — AlphaBetaCareers.com`;
+    document.title = `${job.title} — Prime Job Alert.com`;
 
     return () => {
       document.title = prevTitle;
@@ -756,7 +756,7 @@ export default function JobDetailsPage({
           <li className="flex items-start gap-2">
             <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              <strong>Independent portal notice:</strong> AlphaBetaCareers.com provides recruitment summaries for candidate convenience only and is not affiliated with any government board or recruitment commission.
+              <strong>Independent portal notice:</strong> Prime Job Alert.com provides recruitment summaries for candidate convenience only and is not affiliated with any government board or recruitment commission.
             </span>
           </li>
         </ul>

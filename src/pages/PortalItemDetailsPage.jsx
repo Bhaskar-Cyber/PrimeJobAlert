@@ -60,7 +60,7 @@ export default function PortalItemDetailsPage({
   useEffect(() => {
     if (!item?.title) return undefined;
     const prev = document.title;
-    document.title = `${item.title} — ${sectionName} | AlphaBetaCareers.com`;
+    document.title = `${item.title} — ${sectionName} | Prime Job Alert.com`;
     return () => {
       document.title = prev;
     };

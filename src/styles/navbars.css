@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Polished Navigation Bars — Proper Sizing, Crisp Typography & Hover Effects
+   Covers:
+   1. Top Brand Bar (Navbar)
+   2. 2nd Primary Navigation Bar (#secondary-nav)
+   3. 3rd Category Chip Sub-Navigation Bar
+   ========================================================================== */
+
+/* 1. Top Brand Bar */
+header > div:first-child > div {
+  min-height: 68px;
+}
+
+#nav-search-input {
+  font-size: 14px !important;
+  height: 40px !important;
+}
+
+/* Playful subtle animated children playing inside search bar */
+.pja-kids-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
+}
+
+.pja-kid-1 {
+  animation: pja-kids-drift 11s ease-in-out infinite, pja-kid-hop 0.75s ease-in-out infinite;
+}
+
+.pja-kid-2 {
+  animation: pja-kids-drift 11s ease-in-out infinite, pja-kid-hop 0.85s ease-in-out 0.25s infinite;
+}
+
+.pja-ball {
+  animation: pja-kids-drift 11s ease-in-out infinite, pja-ball-bounce 0.7s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes pja-kids-drift {
+  0% { transform: translateX(0px); }
+  50% { transform: translateX(210px); }
+  100% { transform: translateX(0px); }
+}
+
+@keyframes pja-kid-hop {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+@keyframes pja-ball-bounce {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pja-kid-1,
+  .pja-kid-2,
+  .pja-ball {
+    animation: none;
+  }
+}
+
+/* 2. Second Navigation Bar (Home, Latest Jobs, Admit Card, Results, Answer Key, Syllabus, Photo & PDF Tools, Free Tools) */
+nav[aria-label='Primary Categories'] > div {
+  height: 46px !important;
+}
+
+#secondary-nav {
+  gap: 6px !important;
+}
+
+#secondary-nav .nav-link {
+  position: relative;
+  height: 34px !important;
+  padding: 0 15px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+  border-radius: 7px !important;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease !important;
+}
+
+#secondary-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 999px;
+  background: #fde047;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+#secondary-nav .nav-link:not([aria-current='page']):hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+#secondary-nav .nav-link:not([aria-current='page']):hover::after {
+  transform: scaleX(1);
+}
+
+#secondary-nav .nav-link[aria-current='page'] {
+  background: #ffffff !important;
+  color: #0b2a66 !important;
+  border-bottom: 3px solid #f59e0b !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24) !important;
+}
+
+/* 3. Third Category Chip Sub-Navigation Bar */
+nav[aria-label^='Browse exams'],
+nav[aria-label^='Filter '] {
+  height: 44px !important;
+}
+
+nav[aria-label^='Browse exams'] button[aria-pressed],
+nav[aria-label^='Filter '] button[aria-pressed] {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 5px 13px !important;
+  border-radius: 6px !important;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease !important;
+}
+
+nav[aria-label^='Browse exams'] button[aria-pressed='false']:hover,
+nav[aria-label^='Filter '] button[aria-pressed='false']:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+}
+
+nav[aria-label^='Browse exams'] button[aria-pressed='true'],
+nav[aria-label^='Filter '] button[aria-pressed='true'] {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24) !important;
+}
+
+/* Mobile sizing */
+@media (max-width: 640px) {
+  header > div:first-child > div {
+    min-height: 54px;
+  }
+  nav[aria-label='Primary Categories'] > div {
+    height: 42px !important;
+  }
+  #secondary-nav .nav-link {
+    height: 31px !important;
+    padding: 0 11px !important;
+    font-size: 12.5px !important;
+  }
+  nav[aria-label^='Browse exams'],
+  nav[aria-label^='Filter '] {
+    height: 40px !important;
+  }
+  nav[aria-label^='Browse exams'] button[aria-pressed],
+  nav[aria-label^='Filter '] button[aria-pressed] {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+}

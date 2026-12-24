@@ -21,7 +21,7 @@ export default function JoinChannelBar() {
     <div className="abc-jc-bar" role="region" aria-label="Official Alert Channels">
       <span className="abc-jc-text" style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
         <BellRing size={15} color="#15803d" aria-hidden="true" />
-        Get instant AlphaBetaCareers job alerts on your phone
+        Get instant Prime Job Alert updates on your phone
       </span>
       <div className="abc-jc-actions">
         {hasWa && (

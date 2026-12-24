@@ -35,8 +35,8 @@ const INFO_CONTENT = {
         heading: 'Independent Career Information Portal',
         Icon: ShieldCheck,
         body: [
-          'AlphaBetaCareers.com is an independent informational portal published by Bhaskar Vadai to help students and job seekers discover Central and State government job notifications, admit cards, results, answer keys, and official syllabus PDFs in one ad-free place.',
-          'AlphaBetaCareers.com is NOT affiliated with, endorsed by, or connected to any government agency, ministry, recruitment board, or examination commission (including SSC, UPSC, RRB, IBPS, SBI, State PSCs, or Defence boards).',
+          'Prime Job Alert.com is an independent informational portal published by Bhaskar Vadai to help students and job seekers discover Central and State government job notifications, admit cards, results, answer keys, and official syllabus PDFs in one place.',
+          'Prime Job Alert.com is NOT affiliated with, endorsed by, or connected to any government agency, ministry, recruitment board, or examination commission (including SSC, UPSC, RRB, IBPS, SBI, State PSCs, or Defence boards).',
         ],
       },
       {
@@ -51,7 +51,7 @@ const INFO_CONTENT = {
         heading: 'External Links & Fraud Prevention',
         Icon: ExternalLink,
         body: [
-          'We never ask candidates for application fees, OTPs, banking credentials, or identity documents on AlphaBetaCareers.com. Always confirm that the browser address bar shows the genuine official government domain (typically ending in .gov.in or .nic.in) before logging in or making a payment.',
+          'We never ask candidates for application fees, OTPs, banking credentials, or identity documents on Prime Job Alert.com. Always confirm that the browser address bar shows the genuine official government domain (typically ending in .gov.in or .nic.in) before logging in or making a payment.',
           'External websites linked from this portal are governed by their own policies, security practices, and terms of service.',
         ],
       },
@@ -61,7 +61,7 @@ const INFO_CONTENT = {
     id: 'privacy-page',
     title: 'Privacy Policy',
     subtitle:
-      'How AlphaBetaCareers.com handles account information, saved bookmarks, preferences, and browser storage.',
+      'How Prime Job Alert.com handles account information, saved bookmarks, preferences, and browser storage.',
     Icon: Lock,
     accentClass: 'from-[#0b2a66] via-[#1d4ed8] to-[#0f766e]',
     sections: [
@@ -70,7 +70,7 @@ const INFO_CONTENT = {
         Icon: Database,
         body: [
           'You can browse all government job notifications, admit cards, results, answer keys, and syllabus PDFs without creating an account.',
-          'If you register for a Candidate Dashboard account, we store only basic account fields needed to personalize your experience: your name, email address, optional mobile number, preferred exam category, saved bookmarks, and alert category toggles.',
+          'If you register for a Prime Job Alert account, we store only basic account fields needed to personalize your experience: your name, email address, optional mobile number, preferred exam category, saved bookmarks, and alert category toggles.',
         ],
       },
       {
@@ -85,7 +85,7 @@ const INFO_CONTENT = {
         heading: 'No Ads, No Data Selling',
         Icon: CheckCircle2,
         body: [
-          'AlphaBetaCareers.com is strictly ad-free. We do not sell, rent, or trade user data to third-party advertisers, coaching centers, or marketing brokers.',
+          'Prime Job Alert.com does not sell, rent, or trade user data to third-party advertisers, coaching centers, or marketing brokers.',
           'You can clear your saved items, sign out, or remove locally stored preferences from your browser at any time.',
         ],
       },
@@ -93,9 +93,9 @@ const INFO_CONTENT = {
   },
   about: {
     id: 'about-page',
-    title: 'About AlphaBetaCareers',
+    title: 'About Prime Job Alert.com',
     subtitle:
-      'An independent, ad-free Indian government career portal for jobs, admit cards, results, answer keys, and syllabus PDFs.',
+      'An independent Indian government career portal for jobs, admit cards, results, answer keys, syllabus PDFs, and free photo/PDF tools.',
     Icon: Info,
     accentClass: 'from-[#0b2a66] via-[#004ac6] to-[#0d9488]',
     sections: [
@@ -103,7 +103,7 @@ const INFO_CONTENT = {
         heading: 'Our Mission',
         Icon: ShieldCheck,
         body: [
-          'AlphaBetaCareers.com helps aspirants across India quickly track official Central and State government recruitment notifications without pop-up ads, clickbait banners, or broken redirects.',
+          'Prime Job Alert.com helps aspirants across India quickly track official Central and State government recruitment notifications without pop-up ads, clickbait banners, or broken redirects.',
           'All job matching and recommendations run deterministically using transparent qualification, category, and state rules—never requiring proprietary external AI APIs.',
         ],
       },
@@ -138,7 +138,7 @@ const INFO_CONTENT = {
     id: 'terms-page',
     title: 'Terms of Use',
     subtitle:
-      'Clear usage rules for browsing recruitment notices, saving bookmarks, and managing a candidate account on AlphaBetaCareers.com.',
+      'Clear usage rules for browsing recruitment notices, saving bookmarks, and managing a candidate account on Prime Job Alert.com.',
     Icon: FileText,
     accentClass: 'from-[#1e293b] via-[#334155] to-[#0f766e]',
     sections: [
@@ -146,7 +146,7 @@ const INFO_CONTENT = {
         heading: 'Informational Use Only',
         Icon: ShieldCheck,
         body: [
-          'Listings published on AlphaBetaCareers.com are provided strictly for informational convenience. Candidates must always verify final eligibility, fee waivers, syllabus changes, and dates directly on the official conducting authority website.',
+          'Listings published on Prime Job Alert.com are provided strictly for informational convenience. Candidates must always verify final eligibility, fee waivers, syllabus changes, and dates directly on the official conducting authority website.',
         ],
       },
       {

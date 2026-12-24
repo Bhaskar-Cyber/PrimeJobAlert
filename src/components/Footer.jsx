@@ -221,10 +221,10 @@ export default function Footer({
         <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-4 flex flex-col gap-2 text-center">
           <p className="font-body text-xs text-light-inverse-on-surface/85">
             &copy; {currentYear}{' '}
-            <span className="font-semibold text-white">AlphaBetaCareers.com</span>. All Rights Reserved.
+            <span className="font-semibold text-white">Prime Job Alert.com</span>. All Rights Reserved.
           </p>
           <p className="font-body text-[11px] text-light-inverse-on-surface/65 leading-relaxed max-w-4xl mx-auto">
-            Disclaimer: AlphaBetaCareers.com is an independent career information portal and is not affiliated with any government agency, commission, or board. Candidates are strongly advised to verify all eligibility criteria, dates, and fees on the respective official recruitment website before submitting any application.
+            Disclaimer: Prime Job Alert.com is an independent career information portal and is not affiliated with any government agency, commission, or board. Candidates are strongly advised to verify all eligibility criteria, dates, and fees on the respective official recruitment website before submitting any application.
           </p>
         </div>
       </div>

@@ -23,6 +23,7 @@ import DomainSafetyNotice from '../components/home/DomainSafetyNotice.jsx';
 import JobAlertCard from '../components/JobAlertCard.jsx';
 import SocialLinks from '../components/SocialLinks.jsx';
 import '../components/home/homeShared.css';
+import '../components/home/homeDarkCards.css';
 
 export default function HomePage({
   searchQuery = '',
@@ -117,27 +118,13 @@ export default function HomePage({
           </div>
         )}
 
-        {/* 3. Exam Lifecycle: Apply + Deadlines side-by-side → State Jobs → Admit Card → Answer Key → Result */}
-        <div className="abc-two-col">
+        {/* 3. Classic 3-Column Portal Grid in flagship candidate order */}
+        <div className="abc-three-col">
           <LatestJobs
             jobs={filteredJobs}
             isDemo={!hasBackendJobs}
             onViewJob={(jobId) => onOpenJob?.(jobId)}
             onViewAll={() => onNavigate?.('Latest Jobs', { filterId: 'all', clearSearch: true })}
-          />
-
-          <ClosingSoonJobs
-            jobs={baseJobs}
-            onViewJob={(jobId) => onOpenJob?.(jobId)}
-            onViewAll={() => onNavigate?.('Latest Jobs', { filterId: 'all', clearSearch: true })}
-          />
-        </div>
-
-        <div className="abc-two-col">
-          <StateJobNotifications
-            jobs={baseJobs}
-            onViewJob={(jobId) => onOpenJob?.(jobId)}
-            onViewAll={() => handleStateClick('all')}
           />
 
           <LatestAdmitCards
@@ -146,21 +133,33 @@ export default function HomePage({
             onOpenItem={(id) => onOpenPortalItem?.('Admit Card', id)}
             onViewAll={() => onNavigate?.('Admit Card', { filterId: 'all', clearSearch: true })}
           />
-        </div>
-
-        <div className="abc-two-col">
-          <AnswerKeys
-            items={baseKeys}
-            isDemo={!hasBackendKeys}
-            onOpenItem={(id) => onOpenPortalItem?.('Answer Key', id)}
-            onViewAll={() => onNavigate?.('Answer Key', { filterId: 'all', clearSearch: true })}
-          />
 
           <LatestResults
             items={baseResults}
             isDemo={!hasBackendResults}
             onOpenItem={(id) => onOpenPortalItem?.('Results', id)}
             onViewAll={() => onNavigate?.('Results', { filterId: 'all', clearSearch: true })}
+          />
+        </div>
+
+        <div className="abc-three-col">
+          <ClosingSoonJobs
+            jobs={baseJobs}
+            onViewJob={(jobId) => onOpenJob?.(jobId)}
+            onViewAll={() => onNavigate?.('Latest Jobs', { filterId: 'all', clearSearch: true })}
+          />
+
+          <StateJobNotifications
+            jobs={baseJobs}
+            onViewJob={(jobId) => onOpenJob?.(jobId)}
+            onViewAll={() => handleStateClick('all')}
+          />
+
+          <AnswerKeys
+            items={baseKeys}
+            isDemo={!hasBackendKeys}
+            onOpenItem={(id) => onOpenPortalItem?.('Answer Key', id)}
+            onViewAll={() => onNavigate?.('Answer Key', { filterId: 'all', clearSearch: true })}
           />
         </div>
 

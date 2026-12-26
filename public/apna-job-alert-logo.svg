@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="ajaRing" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00388C" />
+      <stop offset="50%" stop-color="#FF6B00" />
+      <stop offset="100%" stop-color="#009A49" />
+    </linearGradient>
+    <filter id="ajaSoftShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Clean white circular frame with crisp thin tricolor border -->
+  <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="url(#ajaRing)" stroke-width="5" />
+
+  <!-- Perfectly centered stacked bold italic Apna / Job / Alert wordmark -->
+  <g transform="translate(100, 102)" text-anchor="middle" filter="url(#ajaSoftShadow)">
+    <text
+      x="2"
+      y="-28"
+      font-family="'Inter', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif"
+      font-size="44"
+      font-weight="800"
+      font-style="italic"
+      letter-spacing="-1.6"
+      fill="#00388C"
+    >Apna</text>
+
+    <text
+      x="1"
+      y="10"
+      font-family="'Inter', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif"
+      font-size="44"
+      font-weight="800"
+      font-style="italic"
+      letter-spacing="-1.6"
+      fill="#FF6B00"
+    >Job</text>
+
+    <text
+      x="-1"
+      y="46"
+      font-family="'Inter', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif"
+      font-size="40"
+      font-weight="800"
+      font-style="italic"
+      letter-spacing="-1.4"
+      fill="#009A49"
+    >Alert</text>
+
+    <!-- Expressive green underline swoosh + dot -->
+    <path
+      d="M-50 61 Q-2 51 44 58"
+      stroke="#009A49"
+      stroke-width="5"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <circle cx="53" cy="60" r="3" fill="#009A49" />
+  </g>
+</svg>

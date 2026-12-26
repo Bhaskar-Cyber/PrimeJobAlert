@@ -1,4 +1,5 @@
 import React from 'react';
+import { Clock } from 'lucide-react';
 import { getJobHref } from '../../data/portalData.js';
 import { getDaysRemaining } from './dateUtils.js';
 import './ClosingSoonJobs.css';
@@ -14,11 +15,11 @@ export default function ClosingSoonJobs({ jobs = [], onViewJob, onViewAll }) {
     <section id="closing-soon-sec" className="abc-sec" aria-labelledby="cs-heading">
       <div className="abc-sec-head">
         <div className="abc-sec-title-group">
-          <h2 id="cs-heading" className="abc-sec-title">Closing Soon Jobs</h2>
+          <h2 id="cs-heading" className="abc-sec-title">
+            <Clock size={15} strokeWidth={2.3} aria-hidden="true" />
+            <span>Closing Soon</span>
+          </h2>
         </div>
-        <button type="button" className="abc-sec-link" onClick={onViewAll}>
-          View All »
-        </button>
       </div>
 
       {closing.length === 0 ? (
@@ -43,13 +44,16 @@ export default function ClosingSoonJobs({ jobs = [], onViewJob, onViewAll }) {
                   <span className="abc-lj-inline-meta">Last Date: {job.lastDate}</span>
                 </span>
               </span>
-              <span className="abc-cs-days">
-                {days === 0 ? 'Closes Today' : days === 1 ? '1 day left' : `${days} days left`}
-              </span>
             </a>
           ))}
         </div>
       )}
+
+      <div className="abc-sec-foot">
+        <button type="button" className="abc-sec-foot-btn" onClick={onViewAll}>
+          View All Closing Soon →
+        </button>
+      </div>
     </section>
   );
 }

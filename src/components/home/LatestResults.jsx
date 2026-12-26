@@ -1,4 +1,5 @@
 import React from 'react';
+import { Award } from 'lucide-react';
 import { getPortalItemHref } from '../../data/portalData.js';
 import './LatestResults.css';
 
@@ -7,12 +8,12 @@ export default function LatestResults({ items = [], isDemo = false, onOpenItem, 
     <section className="abc-sec" aria-labelledby="res-heading">
       <div className="abc-sec-head">
         <div className="abc-sec-title-group">
-          <h2 id="res-heading" className="abc-sec-title">Latest Results</h2>
+          <h2 id="res-heading" className="abc-sec-title">
+            <Award size={15} strokeWidth={2.3} aria-hidden="true" />
+            <span>Exam Results</span>
+          </h2>
           {isDemo && <span className="abc-demo-tag">Demo Data</span>}
         </div>
-        <button type="button" className="abc-sec-link" onClick={onViewAll}>
-          View All »
-        </button>
       </div>
 
       {items.length === 0 ? (
@@ -43,6 +44,12 @@ export default function LatestResults({ items = [], isDemo = false, onOpenItem, 
           ))}
         </div>
       )}
+
+      <div className="abc-sec-foot">
+        <button type="button" className="abc-sec-foot-btn" onClick={onViewAll}>
+          View All Results →
+        </button>
+      </div>
     </section>
   );
 }

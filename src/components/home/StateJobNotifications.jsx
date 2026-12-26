@@ -1,4 +1,5 @@
 import React from 'react';
+import { MapPin } from 'lucide-react';
 import { getJobHref } from '../../data/portalData.js';
 import { getJobDeadlineStatus } from './dateUtils.js';
 import './StateJobNotifications.css';
@@ -24,11 +25,11 @@ export default function StateJobNotifications({ jobs = [], onViewJob, onViewAll 
     <section className="abc-sec" aria-labelledby="sjn-heading">
       <div className="abc-sec-head">
         <div className="abc-sec-title-group">
-          <h2 id="sjn-heading" className="abc-sec-title">State Job Notifications</h2>
+          <h2 id="sjn-heading" className="abc-sec-title">
+            <MapPin size={15} strokeWidth={2.3} aria-hidden="true" />
+            <span>State Jobs</span>
+          </h2>
         </div>
-        <button type="button" className="abc-sec-link" onClick={onViewAll}>
-          View All »
-        </button>
       </div>
 
       {stateJobs.length === 0 ? (
@@ -60,14 +61,17 @@ export default function StateJobNotifications({ jobs = [], onViewJob, onViewAll 
                     </span>
                   </span>
                 </span>
-                <span className={BADGE_CLASS[status.variant] || BADGE_CLASS.new}>
-                  {status.label}
-                </span>
               </a>
             );
           })}
         </div>
       )}
+
+      <div className="abc-sec-foot">
+        <button type="button" className="abc-sec-foot-btn" onClick={onViewAll}>
+          View All State Jobs →
+        </button>
+      </div>
     </section>
   );
 }

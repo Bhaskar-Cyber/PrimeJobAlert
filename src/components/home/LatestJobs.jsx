@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Briefcase } from 'lucide-react';
 import { getJobHref } from '../../data/portalData.js';
 import { getJobDeadlineStatus } from './dateUtils.js';
 import './LatestJobs.css';
@@ -23,12 +24,12 @@ export default function LatestJobs({ jobs = [], isDemo = false, loading = false,
     <section id="latest-jobs-sec" className="abc-sec" aria-labelledby="lj-heading">
       <div className="abc-sec-head">
         <div className="abc-sec-title-group">
-          <h2 id="lj-heading" className="abc-sec-title">Latest Government Job Notifications</h2>
+          <h2 id="lj-heading" className="abc-sec-title">
+            <Briefcase size={15} strokeWidth={2.3} aria-hidden="true" />
+            <span>Latest Jobs</span>
+          </h2>
           {isDemo && <span className="abc-demo-tag">Demo Data</span>}
         </div>
-        <button type="button" className="abc-sec-link" onClick={onViewAll}>
-          View All »
-        </button>
       </div>
 
       {loading ? (
@@ -63,11 +64,6 @@ export default function LatestJobs({ jobs = [], isDemo = false, loading = false,
                       )}
                     </span>
                   </span>
-                  <span className="abc-lj-badges">
-                    <span className={BADGE_CLASS[status.variant] || BADGE_CLASS.new}>
-                      {status.label}
-                    </span>
-                  </span>
                 </a>
               );
             })}
@@ -86,6 +82,12 @@ export default function LatestJobs({ jobs = [], isDemo = false, loading = false,
           )}
         </>
       )}
+
+      <div className="abc-sec-foot">
+        <button type="button" className="abc-sec-foot-btn" onClick={onViewAll}>
+          View All Latest Jobs →
+        </button>
+      </div>
     </section>
   );
 }

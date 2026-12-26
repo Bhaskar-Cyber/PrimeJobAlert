@@ -20,7 +20,7 @@ function getInitials(name) {
 
 export default function AboutAuthor({
   authorName = 'Bhaskar Vadai',
-  role = 'Admin, Founder & Publisher · Prime Job Alert.com',
+  role = 'Admin, Founder & Publisher · ApnaJobAlert',
   bio = 'Dedicated to bringing accurate, verified, and timely government recruitment notifications, admit cards, answer keys, results, and syllabus PDFs from official Indian government portals. Every update is carefully reviewed before publishing so candidates stay safe and informed.',
   updatedOn = DEFAULT_REVIEW_DATE,
   photoSrc = '/assets/aistudio/photo_de7d8ef4.jpeg',

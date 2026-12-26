@@ -1,4 +1,5 @@
 import React from 'react';
+import { KeyRound } from 'lucide-react';
 import { getPortalItemHref } from '../../data/portalData.js';
 import './AnswerKeys.css';
 
@@ -7,12 +8,12 @@ export default function AnswerKeys({ items = [], isDemo = false, onOpenItem, onV
     <section className="abc-sec" aria-labelledby="ak-heading">
       <div className="abc-sec-head">
         <div className="abc-sec-title-group">
-          <h2 id="ak-heading" className="abc-sec-title">Latest Answer Keys</h2>
+          <h2 id="ak-heading" className="abc-sec-title">
+            <KeyRound size={15} strokeWidth={2.3} aria-hidden="true" />
+            <span>Answer Keys</span>
+          </h2>
           {isDemo && <span className="abc-demo-tag">Demo Data</span>}
         </div>
-        <button type="button" className="abc-sec-link" onClick={onViewAll}>
-          View All »
-        </button>
       </div>
 
       {items.length === 0 ? (
@@ -43,6 +44,12 @@ export default function AnswerKeys({ items = [], isDemo = false, onOpenItem, onV
           ))}
         </div>
       )}
+
+      <div className="abc-sec-foot">
+        <button type="button" className="abc-sec-foot-btn" onClick={onViewAll}>
+          View All Answer Keys →
+        </button>
+      </div>
     </section>
   );
 }

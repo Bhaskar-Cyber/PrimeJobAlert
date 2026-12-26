@@ -99,7 +99,7 @@ const SOCIAL_CHANNELS = [
 
 export default function SocialLinks({
   variant = 'section',
-  title = 'Follow PrimeJobAlert on Social Media',
+  title = 'Follow ApnaJobAlert on Social Media',
   subtitle = 'Get instant government job notifications, admit card alerts, results & official PDFs.',
   shareTitle = '',
 }) {
@@ -166,7 +166,7 @@ export default function SocialLinks({
 
   return (
     <section
-      aria-label="Follow PrimeJobAlert on Social Media"
+      aria-label="Follow ApnaJobAlert on Social Media"
       className="pja-social-section"
     >
       <div className="pja-social-head">

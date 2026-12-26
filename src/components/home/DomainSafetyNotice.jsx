@@ -18,7 +18,7 @@ export default function DomainSafetyNotice() {
 
       <div className="abc-safety-body">
         <p className="abc-safety-text">
-          Always verify <strong>PrimeJobAlert</strong> in your browser address bar. We are an
+          Always verify <strong>ApnaJobAlert</strong> in your browser address bar. We are an
           independent career information portal and are not affiliated with any government ministry,
           board, or commission. Before submitting personal details or fees, always verify final
           eligibility, dates, and vacancies on official{' '}

@@ -1,42 +1,101 @@
-/* JoinChannelBar.css — Soft Emerald-to-Sky Alert Strip */
+/* JoinChannelBar.css — Razor-Slim Single-Line Ribbon with All 6 Brand Icons */
 .abc-jc-bar {
   display: flex;
-  flex-wrap: wrap;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 11px 16px;
-  background: linear-gradient(90deg, #ecfdf5 0%, #f0f9ff 100%);
-  border: 1px solid #6ee7b7;
-  border-left: 5px solid #059669;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.08);
+  gap: 10px;
+  padding: 4px 12px;
+  min-height: 0;
+  margin-bottom: -6px;
+  background: linear-gradient(90deg, #f8fbff 0%, #eef6ff 100%);
+  border: 1px solid #bfdbfe;
+  border-left: 3.5px solid #0b2a66;
+  border-radius: 7px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
+
 .abc-jc-text {
-  font-family: var(--font-label);
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #064e3b;
-}
-.abc-jc-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.abc-jc-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 15px;
-  border-radius: 999px;
-  font-family: var(--font-label);
-  font-size: 12.5px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.15;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.abc-jc-text svg {
+  color: #0b2a66;
+  flex-shrink: 0;
+}
+
+.abc-jc-text strong {
+  color: #0b2a66;
   font-weight: 700;
+}
+
+.abc-jc-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.abc-jc-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #ffffff;
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
   transition: transform 140ms ease, filter 140ms ease;
 }
-.abc-jc-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.abc-jc-wa { background: linear-gradient(135deg, #16a34a, #15803d); }
-.abc-jc-tg { background: linear-gradient(135deg, #0284c7, #0369a1); }
+
+.abc-jc-icon-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  display: block;
+}
+
+.abc-jc-icon-btn:hover {
+  transform: translateY(-1px) scale(1.08);
+  filter: brightness(1.08);
+}
+
+.abc-jc-wa { background: linear-gradient(135deg, #25d366, #128c7e); }
+.abc-jc-tg { background: linear-gradient(135deg, #2aabee, #0284c7); }
+.abc-jc-yt { background: linear-gradient(135deg, #ff2a2a, #b91c1c); }
+.abc-jc-ig { background: linear-gradient(135deg, #f58529, #dd2a7b 52%, #8134af); }
+.abc-jc-x  { background: linear-gradient(135deg, #0f172a, #334155); }
+.abc-jc-x svg { width: 10.5px; height: 10.5px; }
+.abc-jc-fb { background: linear-gradient(135deg, #1877f2, #1d4ed8); }
+
+@media (max-width: 640px) {
+  .abc-jc-bar {
+    flex-wrap: wrap;
+    padding: 5px 10px;
+    justify-content: center;
+    text-align: center;
+    gap: 5px 8px;
+  }
+  .abc-jc-text {
+    font-size: 11.5px;
+    white-space: normal;
+  }
+  .abc-jc-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

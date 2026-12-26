@@ -216,16 +216,13 @@ th {
     align-items: flex-start !important;
   }
 
-  /* Join Channel buttons full-width stacked on tiny screens */
+  /* Join Channel icons centered neatly on tiny screens */
   .abc-jc-bar {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
   }
   .abc-jc-actions {
     width: 100%;
-  }
-  .abc-jc-btn {
-    flex: 1;
     justify-content: center;
   }
 

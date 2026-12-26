@@ -1,4 +1,5 @@
 import React from 'react';
+import { Ticket } from 'lucide-react';
 import { getPortalItemHref } from '../../data/portalData.js';
 import './LatestAdmitCards.css';
 
@@ -7,12 +8,12 @@ export default function LatestAdmitCards({ items = [], isDemo = false, onOpenIte
     <section className="abc-sec" aria-labelledby="ac-heading">
       <div className="abc-sec-head">
         <div className="abc-sec-title-group">
-          <h2 id="ac-heading" className="abc-sec-title">Latest Admit Cards</h2>
+          <h2 id="ac-heading" className="abc-sec-title">
+            <Ticket size={15} strokeWidth={2.3} aria-hidden="true" />
+            <span>Admit Cards</span>
+          </h2>
           {isDemo && <span className="abc-demo-tag">Demo Data</span>}
         </div>
-        <button type="button" className="abc-sec-link" onClick={onViewAll}>
-          View All »
-        </button>
       </div>
 
       {items.length === 0 ? (
@@ -43,6 +44,12 @@ export default function LatestAdmitCards({ items = [], isDemo = false, onOpenIte
           ))}
         </div>
       )}
+
+      <div className="abc-sec-foot">
+        <button type="button" className="abc-sec-foot-btn" onClick={onViewAll}>
+          View All Admit Cards →
+        </button>
+      </div>
     </section>
   );
 }
